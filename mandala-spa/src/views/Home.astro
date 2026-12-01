@@ -29,6 +29,7 @@ const posts = (vi
   .sort((a, b) => b.date.valueOf() - a.date.valueOf())
   .slice(0, 3);
 const heroVideo = videos.find((v) => v.id === home.heroVideo);
+const kolVideo = videos.find((v) => v.id === home.kolVideo);
 const rating = info.googleRating;
 
 // Ảnh hero: bản dọc cho điện thoại, bản ngang cho máy tính (cùng 1 ảnh, cắt khác nhau)
@@ -245,6 +246,13 @@ const fallback = await crop(1200, 0.85, 'jpg');
               <figcaption class="mt-4 text-sm text-sand/70">— {r.name}</figcaption>
             </figure>
           ))}
+        </div>
+      ) : kolVideo && home.reviewsImage ? (
+        /* Video review của khách (KOL) + ảnh nhóm khách thật */
+        <div class="grid grid-cols-2 items-start gap-3 md:gap-5">
+          <VideoCard id={kolVideo.id} title={kolVideo.title} label={kolVideo.label} teaser />
+          <Picture src={img(home.reviewsImage)!} alt={t.home.reviewsAlt} widths={[300, 600]} sizes="(min-width: 1024px) 330px, 50vw"
+                   formats={['avif', 'webp']} class="mt-10 aspect-[3/4] w-full rounded-2xl object-cover md:mt-16" />
         </div>
       ) : home.reviewsImage ? (
         <Picture src={img(home.reviewsImage)!} alt={t.home.reviewsAlt} widths={[480, 800]} sizes="(min-width: 1024px) 560px, 100vw"

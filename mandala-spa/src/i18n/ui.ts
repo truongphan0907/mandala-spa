@@ -74,6 +74,8 @@ const vi = {
     eyebrow: 'Giới thiệu', videoTitle: 'Một buổi tại Mandala', expertEyebrow: 'Trị liệu chuyên sâu', expertTitle: 'Đồng hành cùng chuyên gia trị liệu',
     expertText: 'Bên cạnh các liệu trình hằng ngày, Mandala định kỳ tổ chức các đợt trị liệu cổ vai gáy chuyên sâu cùng chuyên gia – kiểm tra tình trạng và thực hiện liệu trình riêng cho từng khách, hướng đến giải phóng căng cứng, cải thiện vận động và giúp cơ thể tìm lại sự nhẹ nhàng.',
     expertBtn: 'Tìm hiểu trị liệu cổ vai gáy', expertFb: 'Xem lịch trên Facebook',
+    kolEyebrow: 'Review thực tế', kolTitle: 'Một buổi trải nghiệm trọn vẹn', kolBtn: 'Đặt lịch trải nghiệm',
+    kolText: 'Từ lúc được tư vấn và mời trà ở sảnh, massage, ngâm bồn thảo dược, gội đầu dưỡng sinh đến bữa nhẹ sau liệu trình – cùng xem khách đã trải nghiệm Mandala như thế nào.',
     philosophy: 'Triết lý chăm sóc', philosophyTitle: 'Tĩnh tâm – Thư giãn – Phục hồi', space: 'Không gian', people: 'Con người', commitments: 'Cam kết của Mandala',
   },
   contact: {
@@ -172,6 +174,8 @@ const en: UI = {
     eyebrow: 'About Us', videoTitle: 'A visit to Mandala', expertEyebrow: 'Focused therapy', expertTitle: 'Working with specialist therapists',
     expertText: 'Alongside our everyday treatments, Mandala regularly hosts in-depth neck and shoulder therapy sessions with specialist therapists – each guest is assessed and given a personal treatment to release tension, improve mobility and help the body feel light again.',
     expertBtn: 'Royal Herbal therapies', expertFb: 'See dates on Facebook',
+    kolEyebrow: 'Real guest review', kolTitle: 'A full visit, start to finish', kolBtn: 'Book your visit',
+    kolText: 'From a consultation and tea in the lobby to massage, a herbal bath, Vietnamese head spa and a light snack afterwards – see how one guest spent her visit at Mandala. (Video in Vietnamese.)',
     philosophy: 'Our philosophy', philosophyTitle: 'Calm – Relax – Restore', space: 'Our space', people: 'Our people', commitments: 'Our promises',
   },
   contact: {

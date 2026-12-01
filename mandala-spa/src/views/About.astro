@@ -6,13 +6,14 @@ import Mandala from '../components/Mandala.astro';
 import CtaBand from '../components/CtaBand.astro';
 import VideoCard from '../components/VideoCard.astro';
 import { img } from '../lib/site';
-import { getLang, getInfo, getAbout, getHome, ui, serviceUrl } from '../i18n';
+import { getLang, getInfo, getAbout, getHome, getVideos, ui, serviceUrl, bookUrl } from '../i18n';
 const lang = getLang(Astro.url);
 const vi = lang === 'vi';
 const t = ui(lang);
 const info = getInfo(lang);
 const about = getAbout(lang);
 const home = getHome(lang);
+const kol = getVideos(lang).find((v) => v.id === 'kol-review-mandala')!;
 ---
 <Base title={t.about.seoTitle}
       description={t.about.seoDesc}>
@@ -91,6 +92,21 @@ const home = getHome(lang);
       </div>
       <Picture src={img(about.teamImage)!} alt={about.teamAlt} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 520px, 100vw"
                formats={['avif', 'webp']} class="aspect-[4/3] w-full rounded-[2rem] object-cover" />
+    </div>
+  </section>
+  <!-- Review thực tế của khách (KOL) -->
+  <section class="section">
+    <div class="container-x grid items-center gap-10 md:grid-cols-[0.8fr_1fr] lg:grid-cols-[0.6fr_1fr] lg:gap-16">
+      <div class="mx-auto w-full max-w-[320px]"><VideoCard id={kol.id} title={kol.title} label={kol.label} teaser /></div>
+      <div>
+        <p class="eyebrow">{t.about.kolEyebrow}</p>
+        <h2 class="h2 mt-3">{t.about.kolTitle}</h2>
+        <p class="mt-5 text-muted">{t.about.kolText}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={bookUrl(lang)} class="btn-primary">{t.about.kolBtn}</a>
+          <a href={info.mapLink} target="_blank" rel="noopener" class="btn-ghost">{t.rating.read}</a>
+        </div>
+      </div>
     </div>
   </section>
   <CtaBand />

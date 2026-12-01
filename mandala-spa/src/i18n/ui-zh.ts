@@ -70,6 +70,8 @@ export const zh: UI = {
     eyebrow: '关于我们', videoTitle: '在 Mandala 的时光', expertEyebrow: '深层理疗', expertTitle: '与专业理疗师同行',
     expertText: '除日常项目外，Mandala 还定期举办由专业理疗师主持的肩颈深层理疗活动——为每位顾客检查状况并进行个性化理疗，帮助放松僵硬、改善活动、让身体重拾轻盈。',
     expertBtn: '查看宫廷御医系列', expertFb: '在 Facebook 查看日程',
+    kolEyebrow: '真实顾客评价', kolTitle: '在 Mandala 的完整体验', kolBtn: '立即预约',
+    kolText: '从大堂咨询、品茶，到按摩、草本泡浴、养生洗头和疗程后的轻食——看看一位顾客在 Mandala 的体验（越南语视频）。',
     philosophy: '我们的理念', philosophyTitle: '静心 · 放松 · 恢复', space: '环境', people: '我们的团队', commitments: 'Mandala 的承诺',
   },
   contact: {

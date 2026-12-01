@@ -14,7 +14,7 @@ const uid = 'vc-' + Math.random().toString(36).slice(2, 8);
   <div class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 md:gap-5 lg:scroll-px-0 lg:px-0" data-track-el>
     {list.map((v) => (
       <div class="w-[62%] shrink-0 snap-start sm:w-[38%] md:w-[30%] lg:w-[calc((100%-60px)/4)]">
-        <VideoCard id={v.id} title={v.title} label={v.label} />
+        <VideoCard id={v.id} title={v.title} label={v.label} teaser={(v as { teaser?: boolean }).teaser} />
       </div>
     ))}
   </div>

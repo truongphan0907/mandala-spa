@@ -7,6 +7,7 @@
   {"id": "ong-dong-can-canh", "title": "Ống đồng ấm nóng", "label": "Cung phẩm Ngự Y", "slug": "dong-y-duong-sinh", "service": "Body Chuyên Sâu Ngự Y", "home": true},
   {"id": "cham-soc-tai", "title": "Chăm sóc tai thư giãn", "label": "Gội đầu dưỡng sinh", "slug": "goi-dau-duong-sinh", "service": "Gội Đầu Trung Hoa", "home": true},
   {"id": "giac-hoi", "title": "Giác hơi vai lưng", "label": "Trị liệu cổ vai gáy", "slug": "dong-y-duong-sinh", "service": "Massage Cổ – Vai – Gáy Chuyên Sâu", "home": false},
+  {"id": "kol-review-mandala", "title": "Review trải nghiệm tại Mandala", "label": "Khách review", "slug": "", "service": "", "home": false, "teaser": true},
   {"id": "goi-dau-duong-sinh-day-an-dau", "title": "Gội thảo mộc & day ấn huyệt đầu", "label": "Gội đầu dưỡng sinh", "slug": "goi-dau-duong-sinh", "service": "Gội Đầu Dưỡng Sinh", "home": false},
   {"id": "goi-dau-duong-sinh-massage-da-dau", "title": "Massage da đầu thư giãn", "label": "Gội đầu dưỡng sinh", "slug": "goi-dau-duong-sinh", "service": "Gội Đầu Dưỡng Sinh", "home": false},
   {"id": "goi-dau-duong-sinh-xa-toc-nuoc-am", "title": "Xả tóc bằng nước ấm", "label": "Gội đầu dưỡng sinh", "slug": "goi-dau-duong-sinh", "service": "Gội Đầu Dưỡng Sinh", "home": false}

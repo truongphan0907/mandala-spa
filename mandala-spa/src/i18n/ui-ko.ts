@@ -70,6 +70,8 @@ export const ko: UI = {
     eyebrow: '소개', videoTitle: 'Mandala에서의 시간', expertEyebrow: '집중 관리', expertTitle: '전문 테라피스트와 함께',
     expertText: 'Mandala는 평소 관리 외에도 전문 테라피스트와 함께하는 목·어깨 집중 관리를 정기적으로 진행합니다. 한 분 한 분의 상태를 확인하고 맞춤 관리를 통해 뭉친 근육을 풀고, 움직임을 편하게 하며, 몸이 다시 가벼워지도록 돕습니다.',
     expertBtn: '궁중 한방 라인 보기', expertFb: '페이스북에서 일정 보기',
+    kolEyebrow: '실제 고객 리뷰', kolTitle: 'Mandala에서의 하루, 처음부터 끝까지', kolBtn: '예약하기',
+    kolText: '로비에서의 상담과 차 한 잔부터 마사지, 한방 입욕, 헤드스파, 관리 후 가벼운 간식까지 – 한 고객의 Mandala 체험을 확인해 보세요(베트남어 영상).',
     philosophy: '우리의 철학', philosophyTitle: '평온 – 휴식 – 회복', space: '공간', people: '사람들', commitments: 'Mandala의 약속',
   },
   contact: {

@@ -70,6 +70,8 @@ export const ja: UI = {
     eyebrow: '私たちについて', videoTitle: 'Mandalaでのひととき', expertEyebrow: '集中ケア', expertTitle: '専門セラピストとともに',
     expertText: 'Mandalaでは通常のメニューに加え、専門セラピストによる首・肩の集中ケアを定期的に開催しています。お一人おひとりの状態を確認し、こわばりをほぐして動きやすく、軽やかな体を取り戻すための施術を行います。',
     expertBtn: '宮廷漢方シリーズを見る', expertFb: 'Facebookで日程を見る',
+    kolEyebrow: 'お客様レビュー', kolTitle: 'Mandalaでのひとときを最初から最後まで', kolBtn: '予約する',
+    kolText: 'ロビーでのカウンセリングとお茶から、マッサージ、薬草風呂、ヘッドスパ、施術後の軽食まで。あるお客様のMandala体験をご覧ください（ベトナム語の動画です）。',
     philosophy: '私たちの想い', philosophyTitle: '心を静め・癒し・取り戻す', space: '空間', people: 'スタッフ', commitments: 'Mandalaのお約束',
   },
   contact: {
