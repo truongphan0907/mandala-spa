@@ -19,20 +19,21 @@ const socials = [
 ---
 <footer class="relative overflow-hidden bg-espresso text-sand">
   <Mandala class="pointer-events-none absolute -right-28 -bottom-28 h-96 w-96 text-goldlight/10" />
-  <div class="container-x relative grid gap-10 py-14 md:grid-cols-12 md:py-20">
+  <!-- Điện thoại: gọn ~450px (logo · liên hệ · nút · link gập). Máy tính: 3 cột như cũ -->
+  <div class="container-x relative grid gap-6 py-9 md:grid-cols-12 md:gap-10 md:py-20">
     <div class="md:col-span-4">
       <div class="flex items-center gap-3">
-        <img src="/logo-mandala.svg" alt="" width="56" height="56" class="h-14 w-14" loading="lazy" />
+        <img src="/logo-mandala.svg" alt="" width="56" height="56" class="h-11 w-11 md:h-14 md:w-14" loading="lazy" />
         <div>
-          <p class="font-serif text-2xl tracking-[0.1em] text-cream">MANDALA</p>
-          <p class="text-xs tracking-[0.2em] text-goldlight uppercase">Healthcare & Spa</p>
+          <p class="font-serif text-xl tracking-[0.1em] text-cream md:text-2xl">MANDALA</p>
+          <p class="text-[11px] tracking-[0.2em] text-goldlight uppercase md:text-xs">Healthcare & Spa</p>
         </div>
       </div>
-      <p class="mt-5 font-serif text-xl text-goldlight">{info.tagline}</p>
-      <p class="mt-2 text-[15px] text-sand/70">{info.tagline2}</p>
+      <p class="mt-5 hidden font-serif text-xl text-goldlight md:block">{info.tagline}</p>
+      <p class="mt-2 hidden text-[15px] text-sand/70 md:block">{info.tagline2}</p>
       <!-- Mạng xã hội (link trong src/data/info.json: facebook, tiktok, instagram) -->
-      <p class="mt-7 mb-3 text-[13px] font-medium tracking-[0.18em] text-goldlight uppercase">{followLabel}</p>
-      <ul class="flex gap-3">
+      <p class="mt-7 mb-3 hidden text-[13px] font-medium tracking-[0.18em] text-goldlight uppercase md:block">{followLabel}</p>
+      <ul class="hidden gap-3 md:flex">
         {socials.map((s) => (
           <li>
             <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.name} Mandala`} title={s.name} data-social={s.key}
@@ -44,37 +45,59 @@ const socials = [
       </ul>
     </div>
 
-    <div class="md:col-span-3">
-      <p class="mb-4 text-[13px] font-medium tracking-[0.18em] text-goldlight uppercase">{t.nav.services}</p>
-      <ul class="space-y-2 text-[15px]">
-        {services.groups.map((g) => <li><a href={serviceUrl(lang, g.slug)} class="hover:text-cream">{g.title}</a></li>)}
-        <li><a href={url(lang, 'prices')} class="hover:text-cream">{t.nav.prices}</a></li>
-      </ul>
-      {vi && (
-        <>
-          <p class="mt-7 mb-3 text-[13px] font-medium tracking-[0.18em] text-goldlight uppercase">Tại Buôn Ma Thuột</p>
-          <ul class="space-y-2 text-[15px]">
-            <li><a href="/massage-buon-ma-thuot/" class="hover:text-cream">Massage Buôn Ma Thuột</a></li>
-            <li><a href="/goi-dau-duong-sinh-buon-ma-thuot/" class="hover:text-cream">Gội đầu dưỡng sinh Buôn Ma Thuột</a></li>
-          </ul>
-        </>
-      )}
+    <!-- Link dịch vụ: điện thoại gập lại, máy tính hiện sẵn -->
+    <div class="order-last md:order-none md:col-span-3">
+      <details class="group border-y border-sand/10 md:hidden">
+        <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between text-[13px] font-medium tracking-[0.18em] text-goldlight uppercase [&::-webkit-details-marker]:hidden">
+          {t.nav.services}{vi ? ' & Bảng giá' : ''}<span class="text-lg transition group-open:rotate-45" aria-hidden="true">+</span>
+        </summary>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2 pb-4 text-[15px]">
+          {services.groups.map((g) => <li><a href={serviceUrl(lang, g.slug)} class="hover:text-cream">{g.title}</a></li>)}
+          <li><a href={url(lang, 'prices')} class="hover:text-cream">{t.nav.prices}</a></li>
+          {vi && <li><a href="/massage-buon-ma-thuot/" class="hover:text-cream">Massage BMT</a></li>}
+          {vi && <li><a href="/goi-dau-duong-sinh-buon-ma-thuot/" class="hover:text-cream">Gội đầu dưỡng sinh BMT</a></li>}
+        </ul>
+      </details>
+      <div class="hidden md:block">
+        <p class="mb-4 text-[13px] font-medium tracking-[0.18em] text-goldlight uppercase">{t.nav.services}</p>
+        <ul class="space-y-2 text-[15px]">
+          {services.groups.map((g) => <li><a href={serviceUrl(lang, g.slug)} class="hover:text-cream">{g.title}</a></li>)}
+          <li><a href={url(lang, 'prices')} class="hover:text-cream">{t.nav.prices}</a></li>
+        </ul>
+        {vi && (
+          <>
+            <p class="mt-7 mb-3 text-[13px] font-medium tracking-[0.18em] text-goldlight uppercase">Tại Buôn Ma Thuột</p>
+            <ul class="space-y-2 text-[15px]">
+              <li><a href="/massage-buon-ma-thuot/" class="hover:text-cream">Massage Buôn Ma Thuột</a></li>
+              <li><a href="/goi-dau-duong-sinh-buon-ma-thuot/" class="hover:text-cream">Gội đầu dưỡng sinh Buôn Ma Thuột</a></li>
+            </ul>
+          </>
+        )}
+      </div>
     </div>
 
-    <div class="space-y-2 text-[15px] md:col-span-5">
-      <p class="mb-4 text-[13px] font-medium tracking-[0.18em] text-goldlight uppercase">{t.nav.contact}</p>
+    <div class="space-y-1.5 text-[15px] md:col-span-5 md:space-y-2">
+      <p class="mb-4 hidden text-[13px] font-medium tracking-[0.18em] text-goldlight uppercase md:block">{t.nav.contact}</p>
       <p><a href={info.mapLink} target="_blank" rel="noopener" class="hover:text-cream">{info.address}</a></p>
       {lang !== 'vi' && <p class="text-sand/70" lang="vi">86 Hàn Mặc Tử, Phường Buôn Ma Thuột, Đắk Lắk</p>}
       <p>{t.hotlineZalo}: <a href={`tel:${info.phoneRaw}`} class="font-medium text-cream">{info.phone}</a></p>
       {info.hours.map((h) => <p>{h.days}: <span class="text-cream">{h.time}</span></p>)}
-      <div class="flex flex-wrap gap-x-5 gap-y-2 pt-3">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3">
         <a href={info.zalo} target="_blank" rel="noopener" class="underline-offset-4 hover:text-cream hover:underline">Zalo</a>
         <a href={info.mapLink} target="_blank" rel="noopener" class="underline-offset-4 hover:text-cream hover:underline">Google Maps</a>
+        <span class="flex gap-2 md:hidden">
+          {socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener" aria-label={`${s.name} Mandala`} title={s.name} data-social={s.key}
+               class="flex h-11 w-11 items-center justify-center rounded-full border border-goldlight/40 text-goldlight">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg>
+            </a>
+          ))}
+        </span>
       </div>
     </div>
   </div>
   <div class="relative border-t border-sand/10">
-    <div class="container-x flex flex-col gap-2 py-5 text-[13px] text-sand/60 md:flex-row md:justify-between">
+    <div class="container-x flex flex-wrap justify-between gap-x-4 gap-y-1 py-4 text-[13px] text-sand/60 md:py-5">
       <p>© {year} {info.name}</p>
       <p class="flex gap-4"><a href={url(lang, 'faq')} class="hover:text-cream">{t.nav.faq}</a><a href={url(lang, 'policy')} class="hover:text-cream">{t.nav.policy}</a></p>
     </div>

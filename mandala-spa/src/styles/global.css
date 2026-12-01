@@ -52,6 +52,10 @@
   @apply w-full min-h-12 rounded-xl border border-line bg-ivory px-4 py-3 text-base outline-none transition focus:border-bronze focus:ring-2 focus:ring-bronze/20;
 }
 
+/* Form đặt lịch gọn */
+.bf-label { @apply mb-1 block text-[13px] font-medium text-cocoa; }
+.bf-field { @apply min-h-11 py-2; } /* giữ cỡ chữ 16px để iPhone không tự phóng to khi gõ */
+
 /* Nội dung bài blog */
 .prose-mandala { @apply text-ink; }
 .prose-mandala h2 { @apply mt-10 mb-3 text-[28px] md:text-[34px]; }

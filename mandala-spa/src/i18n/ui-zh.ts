@@ -42,6 +42,7 @@ export const zh: UI = {
     journeyEyebrow: '到店体验', spaceEyebrow: '环境', bookEyebrow: '预约',
     visit: '到访 Mandala', open: '营业时间', mapTitle: 'Mandala 地图', blogNew: '专栏最新文章',
     sigBtn1: '查看宫廷御医系列', sigBtn2: '查看价目表',
+    formOr: '或留下信息，我们会致电确认',
   },
   services: {
     seoTitle: '邦美蜀水疗·按摩·头疗',

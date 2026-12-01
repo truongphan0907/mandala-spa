@@ -42,6 +42,7 @@ export const ja: UI = {
     journeyEyebrow: 'ご来店の流れ', spaceEyebrow: '空間', bookEyebrow: 'ご予約',
     visit: 'Mandalaへのアクセス', open: '営業時間', mapTitle: 'Mandalaへの地図', blogNew: 'コラム新着',
     sigBtn1: '宮廷漢方シリーズを見る', sigBtn2: '料金表を見る',
+    formOr: 'またはフォームから（確認のお電話をします）',
   },
   services: {
     seoTitle: 'バンメトートのスパ・マッサージ・ヘッドスパ',

@@ -42,6 +42,7 @@ export const ko: UI = {
     journeyEyebrow: '방문 안내', spaceEyebrow: '공간', bookEyebrow: '예약',
     visit: 'Mandala 오시는 길', open: '영업시간', mapTitle: 'Mandala 지도', blogNew: '매거진 새 글',
     sigBtn1: '궁중 한방 라인 보기', sigBtn2: '가격표 보기',
+    formOr: '또는 정보를 남겨 주세요 – 확인 전화를 드립니다',
   },
   services: {
     seoTitle: '부온마투옷 스파·마사지·헤드스파',

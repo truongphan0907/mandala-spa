@@ -15,19 +15,20 @@ for (let m = toMin(info.bookingFirstSlot); m <= toMin(info.bookingLastSlot); m +
   times.push(`${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`);
 }
 ---
-<form id="booking-form" class="grid gap-4 sm:grid-cols-2" novalidate data-lang={lang}
+<!-- Form gọn: 2 cột cả trên điện thoại, ô cao 44px; đủ các trường như cũ -->
+<form id="booking-form" class="grid grid-cols-2 gap-x-3 gap-y-3" novalidate data-lang={lang}
       data-msg={JSON.stringify({ errName: t.form.errName, errPhone: t.form.errPhone, sending: t.form.sending, success: t.form.success, fail: t.form.fail })}>
   <label>
-    <span class="mb-1.5 block text-sm font-medium text-cocoa">{t.form.name}</span>
-    <input name="name" required class="field" autocomplete="name" maxlength="80" />
+    <span class="bf-label">{t.form.name}</span>
+    <input name="name" required class="field bf-field" autocomplete="name" maxlength="80" />
   </label>
   <label>
-    <span class="mb-1.5 block text-sm font-medium text-cocoa">{t.form.phone}</span>
-    <input name="phone" type="tel" required class="field" autocomplete="tel" inputmode="tel" maxlength="20" placeholder={t.form.phonePlaceholder || undefined} />
+    <span class="bf-label">{t.form.phone}</span>
+    <input name="phone" type="tel" required class="field bf-field" autocomplete="tel" inputmode="tel" maxlength="20" placeholder={t.form.phonePlaceholder || undefined} />
   </label>
-  <label class="sm:col-span-2">
-    <span class="mb-1.5 block text-sm font-medium text-cocoa">{t.form.service}</span>
-    <select name="service" class="field">
+  <label class="col-span-2">
+    <span class="bf-label">{t.form.service}</span>
+    <select name="service" class="field bf-field">
       <option value="">{t.form.serviceNone}</option>
       {services.groups.map((g) => (
         <optgroup label={g.title}>
@@ -40,33 +41,33 @@ for (let m = toMin(info.bookingFirstSlot); m <= toMin(info.bookingLastSlot); m +
     </select>
   </label>
   <label>
-    <span class="mb-1.5 block text-sm font-medium text-cocoa">{t.form.date}</span>
-    <input name="date" type="date" class="field" />
+    <span class="bf-label">{t.form.date}</span>
+    <input name="date" type="date" class="field bf-field !px-2" />
   </label>
-  <div class="grid grid-cols-2 gap-4">
+  <div class="grid grid-cols-[1.25fr_1fr] gap-2">
     <label>
-      <span class="mb-1.5 block text-sm font-medium text-cocoa">{t.form.time}</span>
-      <select name="time" class="field">{times.map((t) => <option>{t}</option>)}</select>
+      <span class="bf-label">{t.form.time}</span>
+      <select name="time" class="field bf-field !px-2">{times.map((t) => <option>{t}</option>)}</select>
     </label>
     <label>
-      <span class="mb-1.5 block text-sm font-medium text-cocoa">{t.form.guests}</span>
-      <input name="guests" type="number" min="1" max="10" value="1" class="field" inputmode="numeric" />
+      <span class="bf-label">{t.form.guests}</span>
+      <input name="guests" type="number" min="1" max="10" value="1" class="field bf-field !px-2" inputmode="numeric" />
     </label>
   </div>
-  <label class="sm:col-span-2">
-    <span class="mb-1.5 block text-sm font-medium text-cocoa">{t.form.note}</span>
-    <textarea name="note" rows="3" class="field" maxlength="500" placeholder={t.form.notePlaceholder}></textarea>
+  <label class="col-span-2">
+    <span class="bf-label">{t.form.note}</span>
+    <textarea name="note" rows="1" class="field bf-field resize-y" maxlength="500" placeholder={t.form.notePlaceholder}></textarea>
   </label>
 
   <!-- Bẫy bot: người thật không nhìn thấy ô này -->
   <input name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
-  {siteKey && <div class="cf-turnstile sm:col-span-2" data-sitekey={siteKey} data-language={lang}></div>}
+  {siteKey && <div class="cf-turnstile col-span-2" data-sitekey={siteKey} data-language={lang}></div>}
 
-  <div class="sm:col-span-2">
-    <button type="submit" class="btn-primary w-full sm:w-auto">{t.form.submit}</button>
-    <p id="booking-msg" class="mt-3 text-[15px]" role="status" aria-live="polite"></p>
-    <p class="mt-2 text-sm text-muted">{t.form.confirm.replace('{hours}', info.hoursShort)} <a class="font-medium text-cocoa" href={`tel:${info.phoneRaw}`}>{info.phone}</a>{t.form.confirmEnd}</p>
+  <div class="col-span-2">
+    <button type="submit" class="btn-primary w-full">{t.form.submit}</button>
+    <p id="booking-msg" class="mt-2 text-[15px] empty:hidden" role="status" aria-live="polite"></p>
+    <p class="mt-2 text-[13px] leading-snug text-muted">{t.form.confirm.replace('{hours}', info.hoursShort)} <a class="font-medium text-cocoa" href={`tel:${info.phoneRaw}`}>{info.phone}</a>{t.form.confirmEnd}</p>
   </div>
 </form>
 
@@ -96,7 +97,7 @@ for (let m = toMin(info.bookingFirstSlot); m <= toMin(info.bookingLastSlot); m +
   const show = (text: string, ok: boolean) => {
     if (!msg) return;
     msg.textContent = text;
-    msg.className = 'mt-3 text-[15px] font-medium ' + (ok ? 'text-sage' : 'text-clay');
+    msg.className = 'mt-2 text-[15px] font-medium ' + (ok ? 'text-sage' : 'text-clay');
   };
 
   form?.addEventListener('submit', async (e) => {

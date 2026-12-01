@@ -84,15 +84,16 @@ const schema: object[] = [
 ];
 ---
 <Base title={p.seoTitle} description={p.seoDescription} schema={schema}>
+  <!-- Trang gọn (~6 màn điện thoại): nội dung giải thích chuyển vào Hỏi đáp / khối gập – vẫn nằm trong HTML cho Google -->
   <!-- 1. Màn hình đầu -->
   <PageHero eyebrow={p.eyebrow} title={p.h1} text={p.sub} image={p.heroImage} alt={p.heroAlt}
             crumbs={[{ href: '/dich-vu/', label: 'Dịch vụ' }]}>
     <ul class="mt-5 flex flex-wrap gap-2">
-      {p.chips.map((c: string) => <li class="rounded-full border border-gold/50 bg-ivory px-3.5 py-1.5 text-sm font-medium text-cocoa">{c}</li>)}
+      {p.chips.map((c: string) => <li class="rounded-full border border-gold/50 bg-ivory px-3 py-1 text-[13px] font-medium text-cocoa md:px-3.5 md:py-1.5 md:text-sm">{c}</li>)}
     </ul>
-    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-      <a href={zalo} target="_blank" rel="noopener" class="btn-primary">{p.zaloLabel}</a>
-      <a href={`tel:${info.phoneRaw}`} class="btn-ghost">Gọi {info.phone}</a>
+    <div class="mt-5 grid grid-cols-[1.25fr_1fr] gap-2.5 sm:flex sm:gap-3">
+      <a href={zalo} target="_blank" rel="noopener" class="btn-primary !px-2.5 whitespace-nowrap">{p.zaloLabel}</a>
+      <a href={`tel:${info.phoneRaw}`} class="btn-ghost !px-3">Gọi ngay<span class="hidden sm:inline">&nbsp;{info.phone}</span></a>
     </div>
     <a href={info.mapLink} target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 text-[15px] text-muted hover:text-bronze">
       <span class="tracking-wider text-gold" aria-hidden="true">★★★★★</span>
@@ -100,43 +101,23 @@ const schema: object[] = [
     </a>
   </PageHero>
 
-  <!-- 2. Tóm tắt nhanh + thông tin nhanh -->
-  <section class="section !pb-0">
-    <div class="container-x grid gap-8 lg:grid-cols-[1.15fr_1fr]">
-      <div class="rounded-2xl border border-gold/40 bg-sand/50 p-6 md:p-8">
-        <p class="eyebrow">Tóm tắt nhanh</p>
-        <p class="mt-3 text-[17px] leading-relaxed" set:html={p.summary} />
-      </div>
-      <div class="rounded-2xl border border-line bg-ivory p-6 md:p-8">
-        <h2 class="text-2xl">Thông tin nhanh</h2>
-        <dl class="mt-4 divide-y divide-line text-[15px]">
-          {p.facts.map(([k, v]: string[]) => (
-            <div class="grid grid-cols-[8.5rem_1fr] gap-3 py-2.5"><dt class="text-muted">{k}</dt><dd class="font-medium text-ink">{v}</dd></div>
-          ))}
-        </dl>
-        <p class="mt-3 text-xs text-muted">Đánh giá Google cập nhật {landing.updatedText}</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Bảng giá -->
-  <section class="section" id="bang-gia">
+  <!-- 2. Bảng giá (dòng gọn) + gợi ý chọn theo nhu cầu (gập) -->
+  <section class="py-14 md:py-16" id="bang-gia">
     <div class="container-x">
       <h2 class="h2">{p.pricesTitle}</h2>
-      <p class="mt-3 text-muted">{p.pricesIntro}</p>
+      <p class="mt-2 hidden text-[15px] text-muted md:block">{p.pricesIntro}</p>
 
       {!p.compare && (
-        <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-6 divide-y divide-line rounded-2xl border border-line bg-ivory md:grid md:grid-cols-2 md:divide-y-0">
           {priced.map((i: any) => (
-            <li class="flex flex-col rounded-2xl border border-line bg-ivory p-5">
-              <p class="font-serif text-[22px] text-cocoa">{i.name}</p>
-              <p class="mt-1 text-[15px] text-muted">{p.priceFit[i.name]}</p>
-              <div class="mt-auto flex items-end justify-between gap-3 pt-5">
-                <div>
-                  {i.duration && <p class="text-sm text-muted">{i.duration}</p>}
-                  <p class="text-xl font-medium text-bronze">{vnd(i.price)}</p>
-                </div>
-                <a href={zalo} target="_blank" rel="noopener" class="btn-ghost !min-h-10 !px-4 text-sm">Giữ phòng</a>
+            <li class="flex items-center justify-between gap-3 px-4 py-3 md:border-b md:border-line md:px-5 md:py-4 md:odd:border-r">
+              <div class="min-w-0">
+                <p class="font-serif text-[19px] leading-tight text-cocoa">{i.name}</p>
+                <p class="mt-0.5 text-[13px] leading-snug text-muted">{i.duration && <span>{i.duration} · </span>}{p.priceFit[i.name]}</p>
+              </div>
+              <div class="flex shrink-0 flex-col items-end gap-1">
+                <span class="text-[17px] font-medium whitespace-nowrap text-bronze">{vnd(i.price)}</span>
+                <a href={zalo} target="_blank" rel="noopener" class="text-[13px] font-medium text-cocoa underline underline-offset-4">Giữ phòng</a>
               </div>
             </li>
           ))}
@@ -146,21 +127,21 @@ const schema: object[] = [
       {p.compare && (
         <>
           <!-- Điện thoại: thẻ trượt ngang -->
-          <div class="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:hidden">
+          <div class="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:hidden">
             {plans.map((pl: any) => (
-              <div class:list={['w-[78%] shrink-0 snap-center rounded-2xl border p-5', pl.best ? 'order-first border-bronze bg-ivory shadow-lg shadow-espresso/10' : 'border-line bg-ivory']}>
-                <p class:list={['text-xs font-medium tracking-[0.14em] uppercase', pl.best ? 'text-bronze' : 'text-muted']}>{pl.best ? '★ ' : ''}{pl.tag}</p>
-                <p class="mt-2 font-serif text-[22px] text-cocoa">{pl.name}</p>
-                <p class="mt-1 text-2xl font-medium text-bronze">{vnd(pl.price)} <span class="text-sm font-normal text-muted">· {pl.duration}</span></p>
-                <ul class="mt-4 space-y-1.5 text-[15px]">
-                  {p.compare.rows.map(([label, vals]: any, ri: number) => (
+              <div class:list={['w-[74%] shrink-0 snap-center rounded-2xl border p-4', pl.best ? 'order-first border-bronze bg-ivory shadow-lg shadow-espresso/10' : 'border-line bg-ivory']}>
+                <p class:list={['text-[11px] font-medium tracking-[0.14em] uppercase', pl.best ? 'text-bronze' : 'text-muted']}>{pl.best ? '★ ' : ''}{pl.tag}</p>
+                <p class="mt-1 font-serif text-[20px] text-cocoa">{pl.name}</p>
+                <p class="text-xl font-medium text-bronze">{vnd(pl.price)} <span class="text-sm font-normal text-muted">· {pl.duration}</span></p>
+                <ul class="mt-3 space-y-1 text-[14px]">
+                  {p.compare.rows.map(([label, vals]: any) => (
                     <li class:list={['flex gap-2', !vals[plans.indexOf(pl)] && 'text-muted/60']}>
                       <span aria-hidden="true" class="text-bronze">{vals[plans.indexOf(pl)] ? '✓' : '–'}</span>{label}
                     </li>
                   ))}
                 </ul>
-                <p class="mt-4 text-sm text-muted">Hợp với: {pl.fit}</p>
-                <a href={zalo} target="_blank" rel="noopener" class:list={['mt-4 w-full', pl.best ? 'btn-primary' : 'btn-ghost']}>Giữ chỗ gói này</a>
+                <p class="mt-3 text-[13px] text-muted">Hợp với: {pl.fit}</p>
+                <a href={zalo} target="_blank" rel="noopener" class:list={['mt-3 w-full !min-h-11', pl.best ? 'btn-primary' : 'btn-ghost']}>Giữ chỗ gói này</a>
               </div>
             ))}
           </div>
@@ -183,9 +164,9 @@ const schema: object[] = [
               <tbody class="divide-y divide-line">
                 {p.compare.rows.map(([label, vals]: any) => (
                   <tr>
-                    <th scope="row" class="p-4 font-normal">{label}</th>
+                    <th scope="row" class="px-4 py-2.5 font-normal">{label}</th>
                     {vals.map((v: boolean, i: number) => (
-                      <td class:list={['p-4 text-center text-lg', plans[i].best && 'bg-sand/60', v ? 'text-bronze' : 'text-muted/50']}>
+                      <td class:list={['px-4 py-2.5 text-center text-lg', plans[i].best && 'bg-sand/60', v ? 'text-bronze' : 'text-muted/50']}>
                         <span aria-hidden="true">{v ? '✓' : '–'}</span><span class="sr-only">{v ? 'Có' : 'Không'}</span>
                       </td>
                     ))}
@@ -209,198 +190,193 @@ const schema: object[] = [
         </>
       )}
 
-      <p class="mt-5 text-sm text-muted">* {landing.priceNote}</p>
-      {p.comboNote && <p class="mt-2 text-[15px] [&_a]:font-medium [&_a]:text-bronze [&_a]:underline" set:html={p.comboNote} />}
-    </div>
-  </section>
-
-  <!-- 4. Chọn theo nhu cầu (massage) -->
-  {p.needs && (
-    <section class="section bg-sand/60">
-      <div class="container-x">
-        <h2 class="h2">{p.needs.title}</h2>
-        <p class="mt-3 text-muted">{p.needs.intro}</p>
-        <div class="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {p.needs.rows.map(([need, pick, why]: string[]) => (
-            <div class="rounded-2xl border border-line bg-ivory p-5">
-              <p class="text-[15px] text-muted">Bạn đang: {need}</p>
-              <p class="mt-2 font-serif text-xl text-cocoa">→ {pick}</p>
-              <p class="mt-1 text-[15px]">{why}</p>
-            </div>
-          ))}
-        </div>
-        <p class="mt-6">{p.needs.outro} <a href={zalo} target="_blank" rel="noopener" class="font-medium text-bronze underline underline-offset-4">Nhắn Zalo</a></p>
-      </div>
-    </section>
-  )}
-
-  <!-- 5. Bài giải thích ngắn -->
-  <section class:list={['section', !p.needs && 'bg-sand/60']}>
-    <div class="container-x max-w-3xl prose-mandala">
-      <h2 class="!mt-0">{p.article.title}</h2>
-      <Fragment set:html={p.article.html} />
-      {p.benefits && (
-        <>
-          <h2>{p.benefitsTitle}</h2>
-          <ul>{p.benefits.map(([b, d]: string[]) => <li><strong>{b}</strong> – {d}</li>)}</ul>
-          <p class="text-[15px] text-muted" set:html={p.benefitsNote} />
-        </>
-      )}
-    </div>
-  </section>
-
-  <!-- 6. Video -->
-  <section class="section pt-0">
-    <div class="container-x"><p class="eyebrow">Video thật tại Mandala</p><h2 class="h2 mt-3 mb-8">{p.videosTitle}</h2></div>
-    <div class="md:container-x"><VideoCarousel ids={p.videos} /></div>
-  </section>
-
-  <!-- 7. Quy trình + Ai nên -->
-  <section class="section bg-sand/60">
-    <div class:list={['container-x grid gap-12', p.forWho && 'lg:grid-cols-2']}>
-      <div>
-        <h2 class="h2">{p.processTitle}</h2>
-        <ol class:list={['mt-8 grid gap-5', !p.forWho && 'md:grid-cols-5']}>
-          {p.process.map(([s, d]: string[], i: number) => (
-            <li class="flex gap-4 md:flex-col md:gap-3 lg:flex-row">
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-ivory font-serif text-lg text-bronze">{i + 1}</span>
-              <span><strong class="block font-medium text-ink">{s}</strong>{d && <span class="text-[15px] text-muted">{d}</span>}</span>
-            </li>
-          ))}
-        </ol>
-        {p.processNote && <p class="mt-6 text-sm text-muted">{p.processNote}</p>}
-      </div>
-      {p.forWho && (
-        <div class="rounded-2xl border border-line bg-ivory p-6 md:p-8">
-          <h2 class="text-[28px]">{p.forWho.title}</h2>
-          <ul class="mt-4 space-y-3">
-            {p.forWho.items.map((s: string) => <li class="flex gap-3"><Mandala class="mt-1 h-5 w-5 shrink-0 text-gold" petals={8} stroke={7} />{s}</li>)}
+      {p.needs && (
+        <details class="group mt-4 rounded-2xl border border-line bg-sand/40 px-4 md:px-5">
+          <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 font-medium text-cocoa [&::-webkit-details-marker]:hidden">
+            {p.needs.title}<span class="text-xl text-bronze transition group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <ul class="space-y-3 pb-4 text-[15px]">
+            {p.needs.rows.map(([need, pick, why]: string[]) => (
+              <li><span class="text-muted">Bạn đang: {need}</span> → <strong class="font-medium text-cocoa">{pick}</strong>. {why}</li>
+            ))}
           </ul>
-          <p class="mt-5 rounded-xl bg-sand/60 p-4 text-[15px] text-muted">{p.forWho.note}</p>
-        </div>
+          <p class="pb-4 text-[15px]">{p.needs.outro} <a href={zalo} target="_blank" rel="noopener" class="font-medium text-bronze underline underline-offset-4">Nhắn Zalo</a></p>
+        </details>
       )}
+
+      <p class="mt-4 text-[13px] text-muted">* {landing.priceNote}</p>
+      {p.comboNote && <p class="mt-1 text-[14px] [&_a]:font-medium [&_a]:text-bronze [&_a]:underline" set:html={p.comboNote} />}
     </div>
   </section>
 
-  <!-- 8. Vì sao chọn Mandala -->
-  <section class="section">
+  <!-- 3. Video thật -->
+  <section class="py-14 md:py-16 bg-sand/60">
+    <div class="container-x"><p class="eyebrow">Video thật tại Mandala</p><h2 class="h2 mt-2 mb-6 md:mb-8">{p.videosTitle}</h2></div>
+    <div class="md:container-x"><VideoCarousel ids={p.videos} narrow /></div>
+  </section>
+
+  <!-- 4. Vì sao chọn Mandala + đánh giá Google + ảnh không gian (gộp 1 khối) -->
+  <section class="py-14 md:py-16">
     <div class="container-x">
       <h2 class="h2 max-w-3xl">{p.whyTitle}</h2>
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-6 grid grid-cols-2 gap-3 md:mt-8 lg:grid-cols-3 md:gap-4">
         {p.why.map(([w, d]: string[]) => (
-          <li class="rounded-2xl border border-line bg-ivory p-5">
-            <p class="flex items-center gap-2 font-medium text-ink"><span class="text-bronze" aria-hidden="true">✓</span>{w}</p>
-            <p class="mt-1 text-[15px] text-muted">{d}</p>
+          <li class="rounded-2xl border border-line bg-ivory px-3.5 py-3 md:p-5">
+            <p class="flex gap-1.5 text-[15px] leading-snug font-medium text-ink"><span class="text-bronze" aria-hidden="true">✓</span>{w}</p>
+            <p class="mt-1 hidden text-[15px] leading-snug text-muted md:block">{d}</p>
           </li>
         ))}
       </ul>
-    </div>
-  </section>
 
-  <!-- 9. Không gian -->
-  <section class="pb-14 md:pb-24">
-    <div class:list={['container-x grid grid-cols-2 gap-3 md:gap-5', p.gallery.length === 4 ? 'md:grid-cols-4' : 'md:grid-cols-3']}>
-      {p.gallery.map((x: any) => (
-        <figure class="overflow-hidden rounded-2xl">
-          <Picture src={img(x.src)!} alt={x.alt} widths={[360, 600, 800]} sizes="(min-width: 768px) 33vw, 50vw" formats={['avif', 'webp']} class="aspect-[4/3] w-full object-cover" />
-          <figcaption class="pt-2 text-sm text-muted">{x.caption}</figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
-
-  <!-- 10. Đánh giá Google -->
-  <section class="section bg-sand/60">
-    <div class="container-x">
-      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
         <div>
-          <h2 class="h2">{p.reviewsTitle}</h2>
-          <p class="mt-4 flex items-baseline gap-3">
-            <span class="font-serif text-5xl text-cocoa">{info.googleRating}</span>
-            <span><span class="tracking-wider text-gold" aria-hidden="true">★★★★★</span><span class="block text-[15px] text-muted">{info.googleReviewCount} đánh giá trên Google</span></span>
+          <h3 class="text-[22px] md:text-[28px]">{p.reviewsTitle}</h3>
+          <p class="mt-1 flex items-center gap-2 text-[15px] text-muted">
+            <span class="font-serif text-3xl text-cocoa">{info.googleRating}</span>
+            <span class="tracking-wider text-gold" aria-hidden="true">★★★★★</span>{info.googleReviewCount} đánh giá
           </p>
-          <p class="mt-2 text-sm text-muted">{landing.reviewTags}</p>
         </div>
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <a href={info.mapLink} target="_blank" rel="noopener" class="btn-ghost">Đọc thêm đánh giá trên Google</a>
-          <a href={info.mapLink} target="_blank" rel="noopener" class="btn-primary">Xem vị trí Mandala</a>
-        </div>
+        <a href={info.mapLink} target="_blank" rel="noopener" class="text-[15px] font-medium text-cocoa underline underline-offset-4">Đọc trên Google →</a>
       </div>
-      <ul class="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
-        {p.reviews.map((r: any) => (
-          <li class="w-[82%] shrink-0 snap-center rounded-2xl border border-line bg-ivory p-5 md:w-auto">
-            <p class="tracking-wider text-gold" aria-label="5 sao">★★★★★</p>
-            <p class="mt-3 text-[15px] leading-relaxed">“{r.text}”</p>
-            <p class="mt-4 text-sm font-medium text-cocoa">{r.name} <span class="font-normal text-muted">· Google</span></p>
+      <ul class="no-scrollbar -mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
+        {p.reviews.map((r: any, i: number) => (
+          <li class:list={['w-[80%] shrink-0 snap-center rounded-2xl border border-line bg-ivory p-4 md:w-auto md:p-5', i > 2 && 'md:hidden']}>
+            <p class="text-sm tracking-wider text-gold" aria-label="5 sao">★★★★★</p>
+            <p class="mt-2 line-clamp-3 text-[15px] leading-relaxed md:line-clamp-none">“{r.text}”</p>
+            <p class="mt-3 text-sm font-medium text-cocoa">{r.name} <span class="font-normal text-muted">· Google</span></p>
+          </li>
+        ))}
+      </ul>
+      <ul class="mt-6 hidden gap-4 md:grid md:grid-cols-6">
+        {p.gallery.map((x: any) => (
+          <li>
+            <Picture src={img(x.src)!} alt={x.alt} widths={[240, 400]} sizes="(min-width: 768px) 190px, 34vw" formats={['avif', 'webp']} class="aspect-[4/3] w-full rounded-xl object-cover" />
+            <p class="mt-1 truncate text-[12px] text-muted">{x.caption}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- 11. Vị trí -->
-  <section class="section">
-    <div class="container-x grid gap-10 lg:grid-cols-2">
-      <div>
-        <h2 class="h2">{p.locationTitle}</h2>
-        <div class="prose-mandala mt-5" set:html={p.locationHtml} />
-        {p.showDistances && (
-          <div class="mt-6 overflow-hidden rounded-2xl border border-line bg-ivory">
-            <table class="w-full text-left text-[15px]">
-              <thead><tr class="border-b border-line text-sm text-muted"><th class="p-3 font-normal">Đi từ</th><th class="p-3 font-normal">Khoảng cách</th><th class="p-3 font-normal">Ô tô</th></tr></thead>
-              <tbody class="divide-y divide-line">
-                {landing.distances.map((d) => <tr><td class="p-3">{d.from}</td><td class="p-3 whitespace-nowrap">{d.km}</td><td class="p-3 whitespace-nowrap">{d.time}</td></tr>)}
-              </tbody>
-            </table>
-            <p class="px-3 py-2 text-xs text-muted">Theo Google Maps, giao thông bình thường.</p>
-          </div>
-        )}
-        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a href={info.mapLink} target="_blank" rel="noopener" class="btn-primary">Xem vị trí Mandala trên Google Maps</a>
-          <a href={`tel:${info.phoneRaw}`} class="btn-ghost">Gọi hỏi đường</a>
-        </div>
-      </div>
-      <iframe src={info.mapEmbedUrl} title="Bản đồ Mandala – 86 Hàn Mặc Tử, Buôn Ma Thuột" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              class="aspect-[4/3] w-full rounded-2xl border border-line lg:aspect-auto lg:min-h-[420px]"></iframe>
-    </div>
-  </section>
-
-  <!-- 12. Hỏi đáp -->
-  <section class="section bg-sand/60">
+  <!-- 5. Hỏi đáp: 4 câu đầu hiện sẵn; câu còn lại + phần giải thích chi tiết + vị trí nằm trong "Xem thêm" (gập) -->
+  <section class="py-14 md:py-16">
     <div class="container-x max-w-3xl">
       <h2 class="h2">{p.faqTitle}</h2>
-      <div class="mt-8"><Faq items={p.faq} /></div>
+      <div class="mt-6 md:mt-8"><Faq items={p.faq.slice(0, 4)} /></div>
+      <details class="group/more mt-3">
+        <summary class="flex min-h-12 cursor-pointer list-none items-center justify-center gap-2 rounded-full border border-cocoa/35 px-5 font-medium text-cocoa [&::-webkit-details-marker]:hidden">
+          <span class="group-open/more:hidden">Xem thêm {p.faq.length - 4 + (p.forWho ? 5 : 4)} câu hỏi</span><span class="hidden group-open/more:inline">Thu gọn</span>
+        </summary>
+        <div class="mt-3"><Faq items={p.faq.slice(4)} /></div>
+      <div class="mt-3 divide-y divide-line rounded-2xl border border-line bg-ivory">
+        <details class="group px-5 md:px-6">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-ink [&::-webkit-details-marker]:hidden">
+            {p.article.title}<span class="text-xl text-bronze transition group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <div class="prose-mandala pb-4 text-[15px]">
+            <Fragment set:html={p.article.html} />
+            {p.benefits && (
+              <>
+                <h3>{p.benefitsTitle}</h3>
+                <ul>{p.benefits.map(([b, d]: string[]) => <li><strong>{b}</strong> – {d}</li>)}</ul>
+                <p class="text-[14px] text-muted" set:html={p.benefitsNote} />
+              </>
+            )}
+          </div>
+        </details>
+        <details class="group px-5 md:px-6">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-ink [&::-webkit-details-marker]:hidden">
+            {p.processTitle}<span class="text-xl text-bronze transition group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <ol class="space-y-3 pb-4">
+            {p.process.map(([st, d]: string[], i: number) => (
+              <li class="flex gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-ivory font-serif text-bronze">{i + 1}</span>
+                <span class="text-[15px]"><strong class="block font-medium text-ink">{st}</strong>{d && <span class="text-muted">{d}</span>}</span>
+              </li>
+            ))}
+          </ol>
+          {p.processNote && <p class="pb-4 text-sm text-muted">{p.processNote}</p>}
+        </details>
+        {p.forWho && (
+          <details class="group px-5 md:px-6">
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-ink [&::-webkit-details-marker]:hidden">
+              {p.forWho.title}<span class="text-xl text-bronze transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <ul class="space-y-2 pb-3 text-[15px]">
+              {p.forWho.items.map((it: string) => <li class="flex gap-3"><Mandala class="mt-1 h-4 w-4 shrink-0 text-gold" petals={8} stroke={7} />{it}</li>)}
+            </ul>
+            <p class="pb-4 text-[14px] text-muted">{p.forWho.note}</p>
+          </details>
+        )}
+        <details class="group px-5 md:px-6">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-ink [&::-webkit-details-marker]:hidden">
+            {p.locationTitle}<span class="text-xl text-bronze transition group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <div class="prose-mandala pb-3 text-[15px] [&_p]:mb-2" set:html={p.locationHtml} />
+          {p.showDistances && (
+            <>
+              <table class="mb-2 w-full text-left text-[14px]">
+                <thead><tr class="border-b border-line text-muted"><th class="py-2 font-normal">Đi từ</th><th class="py-2 font-normal">Khoảng cách</th><th class="py-2 font-normal">Ô tô</th></tr></thead>
+                <tbody class="divide-y divide-line">
+                  {landing.distances.map((d) => <tr><td class="py-2 pr-2">{d.from}</td><td class="py-2 whitespace-nowrap">{d.km}</td><td class="py-2 whitespace-nowrap">{d.time}</td></tr>)}
+                </tbody>
+              </table>
+              <p class="pb-4 text-xs text-muted">Theo Google Maps, giao thông bình thường.</p>
+            </>
+          )}
+        </details>
+        <details class="group px-5 md:px-6">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium text-ink [&::-webkit-details-marker]:hidden">
+            Tóm tắt nhanh về {p.serviceName} tại Mandala<span class="text-xl text-bronze transition group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="pb-3 text-[15px] leading-relaxed" set:html={p.summary} />
+          <dl class="divide-y divide-line pb-3 text-[14px]">
+            {p.facts.map(([k, v]: string[]) => (
+              <div class="grid grid-cols-[7.5rem_1fr] gap-3 py-2"><dt class="text-muted">{k}</dt><dd class="font-medium text-ink">{v}</dd></div>
+            ))}
+          </dl>
+          <p class="pb-4 text-xs text-muted">Đánh giá Google cập nhật {landing.updatedText}</p>
+        </details>
+      </div>
+      </details>
     </div>
   </section>
 
-  <!-- 13. Hành động cuối -->
+  <!-- 6. Hành động cuối: Zalo / Gọi / Messenger là chính, form gập là phụ -->
   <section class="relative overflow-hidden bg-espresso text-cream" id="dat-lich">
     <Mandala class="pointer-events-none absolute -top-40 -right-40 h-[36rem] w-[36rem] text-goldlight/10" petals={20} />
-    <div class="container-x section relative grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+    <div class="container-x relative py-14 md:py-16 grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-10">
       <div>
         <h2 class="h2 text-cream">{p.ctaTitle}</h2>
-        <p class="mt-4 text-sand/80">{p.ctaText}</p>
-        <div class="mt-8 flex flex-col gap-3">
-          <a href={zalo} target="_blank" rel="noopener" class="btn bg-goldlight text-espresso hover:bg-cream">Nhắn Zalo {info.phone}</a>
-          <a href={`tel:${info.phoneRaw}`} class="btn-light">Gọi {info.phone}</a>
-          <a href={messenger} target="_blank" rel="noopener" class="btn-light">Nhắn Messenger</a>
+        <p class="mt-3 text-sand/80">{p.ctaText}</p>
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <a href={zalo} target="_blank" rel="noopener" class="btn col-span-2 bg-goldlight text-espresso hover:bg-cream">Nhắn Zalo {info.phone}</a>
+          <a href={`tel:${info.phoneRaw}`} class="btn-light !px-3">Gọi ngay</a>
+          <a href={messenger} target="_blank" rel="noopener" class="btn-light !px-3">Messenger</a>
         </div>
-        <p class="mt-6 text-sm text-sand/70">{info.address} · Mở cửa {info.hoursShort}, nhận khách đến 22:00</p>
+        <p class="mt-5 text-sm text-sand/80">{info.address} · Mở cửa {info.hoursShort}, nhận khách đến 22:00 · <a href={info.mapLink} target="_blank" rel="noopener" class="font-medium text-goldlight underline underline-offset-4">Chỉ đường Google Maps</a></p>
       </div>
-      <div class="rounded-2xl bg-cream p-6 text-ink md:p-8" data-preselect={p.formService}>
-        <p class="mb-5 font-serif text-2xl text-cocoa">Hoặc để lại số điện thoại</p>
-        <BookingForm />
-      </div>
+      <details class="group rounded-2xl bg-cream text-ink lg:pointer-events-none" data-preselect={p.formService} data-open-desktop>
+        <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-serif text-xl text-cocoa md:px-8 [&::-webkit-details-marker]:hidden">
+          Hoặc để lại số điện thoại<span class="font-sans text-xl text-bronze transition group-open:rotate-45 lg:hidden" aria-hidden="true">+</span>
+        </summary>
+        <div class="px-5 pb-5 md:px-8 md:pb-8 lg:pointer-events-auto"><BookingForm /></div>
+      </details>
     </div>
   </section>
 
-  <div class="container-x py-6 text-center text-sm text-muted">
+  <div class="container-x py-5 text-center text-[13px] text-muted">
     <p>{landing.disclaimer}</p>
     <p class="mt-1">Cập nhật: {landing.updatedText}</p>
   </div>
 </Base>
 
 <script>
+  // Máy tính: mở sẵn form (điện thoại: khách bấm để mở)
+  document.querySelectorAll<HTMLDetailsElement>('details[data-open-desktop]').forEach((d) => {
+    if (window.matchMedia('(min-width: 1024px)').matches || location.hash === '#dat-lich') d.open = true;
+  });
   // Chọn sẵn dịch vụ trong form theo trang (nếu khách chưa chọn qua ?dv=)
   const box = document.querySelector<HTMLElement>('[data-preselect]');
   const sel = box?.querySelector<HTMLSelectElement>('select[name="service"]');

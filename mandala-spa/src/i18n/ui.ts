@@ -46,6 +46,7 @@ const vi = {
     journeyEyebrow: 'Trải nghiệm tại Mandala', spaceEyebrow: 'Không gian', bookEyebrow: 'Đặt lịch',
     visit: 'Ghé thăm Mandala', open: 'Mở cửa', mapTitle: 'Bản đồ đường đến Mandala', blogNew: 'Bài viết mới trên Blog',
     sigBtn1: 'Xem liệu trình Ngự Y', sigBtn2: 'Trị liệu cổ vai gáy',
+    formOr: 'Hoặc để lại thông tin – Mandala gọi lại xác nhận',
   },
   services: {
     seoTitle: 'Dịch vụ spa & dưỡng sinh tại Buôn Ma Thuột',
@@ -146,6 +147,7 @@ const en: UI = {
     journeyEyebrow: 'Your visit', spaceEyebrow: 'Our space', bookEyebrow: 'Booking',
     visit: 'Visit Mandala', open: 'Open', mapTitle: 'Map to Mandala', blogNew: 'From our journal',
     sigBtn1: 'Explore Royal Herbal Therapies', sigBtn2: 'View the Price List',
+    formOr: 'Or leave your details – we will call to confirm',
   },
   services: {
     seoTitle: 'Spa & Wellness Services in Buon Ma Thuot',

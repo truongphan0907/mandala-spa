@@ -2,7 +2,6 @@
 import { Picture, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import info from '../../data/info.json';
 import { formatDate } from '../../lib/site';
 
@@ -73,5 +72,4 @@ const schema = {
       )}
     </div>
   </article>
-  <CtaBand />
 </Base>

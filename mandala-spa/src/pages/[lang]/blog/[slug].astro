@@ -3,7 +3,6 @@
 import { Picture, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import CtaBand from '../../../components/CtaBand.astro';
 import { FOREIGN, ui, url, blogUrl, bookUrl, getInfo, type Lang } from '../../../i18n';
 
 export async function getStaticPaths() {
@@ -71,5 +70,4 @@ const schema = {
       )}
     </div>
   </article>
-  <CtaBand />
 </Base>

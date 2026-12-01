@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import CtaBand from '../components/CtaBand.astro';
 import ExpertBanner from '../components/ExpertBanner.astro';
 import { getLang, getInfo, getServices, ui, serviceUrl } from '../i18n';
 const lang = getLang(Astro.url);
@@ -18,30 +17,29 @@ const services = getServices(lang);
 
   <ExpertBanner />
   <section class="section">
-    <div class="container-x grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {services.groups.map((g) => <ServiceCard group={g} />)}
+    <div class="container-x grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
+      {services.groups.map((g) => <ServiceCard group={g} row />)}
     </div>
   </section>
 
   <section class="section bg-sand/60">
     <div class="container-x">
       <p class="eyebrow">{t.services.quick}</p>
-      <h2 class="h2 mt-3">{t.services.problem}</h2>
-      <div class="mt-8 grid gap-4 md:grid-cols-2">
+      <h2 class="h2 mt-2 md:mt-3">{t.services.problem}</h2>
+      <div class="mt-5 grid gap-2.5 md:mt-8 md:grid-cols-2 md:gap-4">
         {services.groups.map((g) => (
-          <a href={serviceUrl(lang, g.slug)} class="flex items-center justify-between gap-4 rounded-2xl border border-line bg-ivory p-5 hover:border-bronze">
-            <span><span class="block text-muted">{g.need}</span><span class="font-serif text-2xl text-cocoa">→ {g.title}</span></span>
+          <a href={serviceUrl(lang, g.slug)} class="flex items-center justify-between gap-4 rounded-2xl border border-line bg-ivory px-4 py-3 hover:border-bronze md:p-5">
+            <span><span class="block text-[14px] text-muted md:text-base">{g.need}</span><span class="font-serif text-xl text-cocoa md:text-2xl">→ {g.title}</span></span>
           </a>
         ))}
       </div>
-      <div class="mt-10 rounded-2xl bg-ivory p-6 text-center md:p-8">
-        <p class="font-serif text-2xl text-cocoa">{t.services.unsure}</p>
-        <p class="mt-2 text-muted">{t.services.unsureText}</p>
+      <div class="mt-6 rounded-2xl bg-ivory p-5 text-center md:mt-10 md:p-8">
+        <p class="font-serif text-[22px] text-cocoa md:text-2xl">{t.services.unsure}</p>
+        <p class="mt-1.5 text-[15px] text-muted md:mt-2 md:text-base">{t.services.unsureText}</p>
         {vi
           ? <a href={info.zalo} target="_blank" rel="noopener" class="btn-primary mt-5">{t.consultZalo}</a>
           : <a href={`tel:${info.phoneRaw}`} class="btn-primary mt-5">{t.call} {info.phone}</a>}
       </div>
     </div>
   </section>
-  <CtaBand />
 </Base>

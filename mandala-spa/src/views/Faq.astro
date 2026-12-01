@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { getLang, getFaq, ui } from '../i18n';
 const lang = getLang(Astro.url);
 const t = ui(lang);
@@ -18,5 +17,4 @@ const schema = {
   <section class="section">
     <div class="container-x max-w-3xl"><Faq items={faq} /></div>
   </section>
-  <CtaBand />
 </Base>
