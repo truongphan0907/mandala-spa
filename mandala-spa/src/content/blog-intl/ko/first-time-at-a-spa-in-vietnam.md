@@ -72,7 +72,7 @@ imageAlt: "소파, 원형 그림, 허브차가 놓인 부온마투옷 Mandala �
 ## 8. 찾아오는 길
 
 - 📍 <strong>닥락성 부온마투옷, 한막뜨 거리 86번지</strong> – 시내 중심
-- 택시나 그랩(Grab) 기사님께 베트남어 주소를 보여 주세요: <strong>86 Hàn Mặc Tử, Phường Buôn Ma Thuột, Đắk Lắk</strong>
+- 택시나 그랩(Grab) 기사님께 베트남어 주소를 보여 주세요: <strong>86 Hàn Mặc Tử, Phường Tân An, Đắk Lắk</strong>
 - 🅿️ 자동차·오토바이 주차 가능
 - 🕙 매일 <strong>10:00 – 22:00</strong> 영업
 

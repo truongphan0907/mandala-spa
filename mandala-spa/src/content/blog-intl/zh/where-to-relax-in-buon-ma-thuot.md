@@ -90,7 +90,7 @@ translationOf: "du-lich-buon-ma-thuot-thu-gian-o-dau"
 3. 高原夜晚较凉，尤其做完头疗后，记得带件<strong>薄外套</strong>。
 4. 高原空气比较干燥，请<strong>多喝水</strong>。
 5. 咖啡留在早上喝，想睡得好的话<strong>晚上少喝</strong>。
-6. 把越南语地址给司机看：<strong>86 Hàn Mặc Tử, Phường Buôn Ma Thuột, Đắk Lắk</strong>
+6. 把越南语地址给司机看：<strong>86 Hàn Mặc Tử, Phường Tân An, Đắk Lắk</strong>
 
 第一次在越南做水疗？可以先看看[第一次去越南水疗馆：出发前需要知道的事](/zh/blog/first-time-at-a-spa-in-vietnam/)。
 

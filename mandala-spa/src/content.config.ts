@@ -14,6 +14,11 @@ const blog = defineCollection({
       image: image().optional(),
       imageAlt: z.string().default(''),
       draft: z.boolean().default(false),
+      // Tùy chọn (thêm 04/12/2026): ngày cập nhật, hỏi đáp (schema FAQPage), bài liên quan
+      seoTitle: z.string().optional(), // tiêu đề ngắn cho thẻ <title> (H1 vẫn dùng title)
+      updated: z.coerce.date().optional(),
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+      related: z.array(z.string()).optional(),
     }),
 });
 

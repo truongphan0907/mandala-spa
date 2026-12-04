@@ -71,8 +71,8 @@ imageAlt: "邦美蜀 Mandala 大堂，配有沙发、圆形装饰画和草本茶
 
 ## 8. 如何到达
 
-- 📍 <strong>多乐省邦美蜀坊 Han Mac Tu 街 86 号</strong>——位于市中心
-- 请把越南语地址给出租车或 Grab 司机看：<strong>86 Hàn Mặc Tử, Phường Buôn Ma Thuột, Đắk Lắk</strong>
+- 📍 <strong>多乐省新安坊（邦美蜀）Han Mac Tu 街 86 号</strong>——位于市中心
+- 请把越南语地址给出租车或 Grab 司机看：<strong>86 Hàn Mặc Tử, Phường Tân An, Đắk Lắk</strong>
 - 🅿️ 提供汽车及摩托车停车位
 - 🕙 每天 <strong>10:00 – 22:00</strong> 营业
 

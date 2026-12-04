@@ -60,7 +60,7 @@ Massage cặp đôi không chỉ dành cho người yêu hay vợ chồng. Rất
 
 1. **Đặt trước ít nhất 1 ngày.** Số phòng đôi có hạn, nhất là tối thứ Sáu, thứ Bảy và các ngày lễ.
 2. **Báo rõ "phòng đôi"** khi đặt lịch, kèm liệu trình của từng người.
-3. **Báo trước mong muốn riêng:** kỹ thuật viên nam hay nữ, vùng cần chú ý, lực tay.
+3. **Báo trước mong muốn riêng:** vùng cần chú ý, lực tay nhẹ hay mạnh.
 4. **Đến sớm 10 phút** để thay đồ, thưởng thức trà mà không vội.
 5. **Tắt chuông điện thoại** để thật sự dành thời gian cho nhau.
 6. Muốn **gây bất ngờ**? Nhắn Mandala trước để được hỗ trợ.
@@ -104,6 +104,6 @@ Hai bạn nên ăn nhẹ trước khoảng một tiếng, mặc trang phục tho
 
 ## Đặt phòng đôi tại Mandala
 
-📍 86 Hàn Mặc Tử, Phường Buôn Ma Thuột, Đắk Lắk · 🕙 10:00 – 22:00 hằng ngày · ☎ **0395 546 979** (Zalo)
+📍 86 Hàn Mặc Tử, Phường Tân An, Đắk Lắk · 🕙 10:00 – 22:00 hằng ngày · ☎ **0395 546 979** (Zalo)
 
 [Đặt lịch online](/lien-he/#dat-lich) · [Xem bảng giá](/bang-gia/) · [Các liệu trình massage](/dich-vu/massage-tri-lieu/)

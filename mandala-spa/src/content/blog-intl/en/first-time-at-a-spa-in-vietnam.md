@@ -71,8 +71,8 @@ Let your therapist know beforehand if you are **pregnant**, have **heart disease
 
 ## 8. Getting here
 
-- 📍 **86 Han Mac Tu St., Buon Ma Thuot Ward, Dak Lak** – in the city centre
-- Show your taxi or Grab driver this address in Vietnamese: **86 Hàn Mặc Tử, Phường Buôn Ma Thuột, Đắk Lắk**
+- 📍 **86 Han Mac Tu St., Tan An Ward, Dak Lak** – in the city centre
+- Show your taxi or Grab driver this address in Vietnamese: **86 Hàn Mặc Tử, Phường Tân An, Đắk Lắk**
 - 🅿️ Car and motorbike parking available
 - 🕙 Open daily **10:00 – 22:00**
 

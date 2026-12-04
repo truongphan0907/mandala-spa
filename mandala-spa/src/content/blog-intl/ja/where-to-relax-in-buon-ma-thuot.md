@@ -90,7 +90,7 @@ translationOf: "du-lich-buon-ma-thuot-thu-gian-o-dau"
 3. 高原の夜は冷えます。特にヘッドスパのあとは<strong>薄手の上着</strong>があると安心です。
 4. 高原の空気は乾燥しているので、<strong>こまめに水分補給</strong>を。
 5. コーヒーは朝に楽しんで、ぐっすり眠りたい日は<strong>夜は控えめに</strong>。
-6. ドライバーにはベトナム語の住所を見せましょう：<strong>86 Hàn Mặc Tử, Phường Buôn Ma Thuột, Đắk Lắk</strong>
+6. ドライバーにはベトナム語の住所を見せましょう：<strong>86 Hàn Mặc Tử, Phường Tân An, Đắk Lắk</strong>
 
 ベトナムのスパは初めて？ [はじめてのベトナムスパ：知っておきたいこと](/ja/blog/first-time-at-a-spa-in-vietnam/)もどうぞ。
 

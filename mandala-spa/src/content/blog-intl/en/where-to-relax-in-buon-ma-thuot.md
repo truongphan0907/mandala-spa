@@ -90,7 +90,7 @@ If you stay longer, add an evening for a **herbal wooden-tub soak with the dry s
 3. **Bring a light jacket** – highland nights are cool, especially after a hair wash.
 4. **Drink plenty of water** – the highland air is fairly dry.
 5. Enjoy your coffee in the morning and **skip it in the evening** if you want to sleep well.
-6. Show your driver the address in Vietnamese: **86 Hàn Mặc Tử, Phường Buôn Ma Thuột, Đắk Lắk**.
+6. Show your driver the address in Vietnamese: **86 Hàn Mặc Tử, Phường Tân An, Đắk Lắk**.
 
 New to spas in Vietnam? Read [Your first spa visit in Vietnam: what to know](/en/blog/first-time-at-a-spa-in-vietnam/).
 

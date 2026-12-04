@@ -72,7 +72,7 @@ imageAlt: "ソファ、円形のアート、ハーブティーが置かれたバ
 ## 8. アクセス
 
 - 📍 <strong>ダクラク省 バンメトート、ハンマクトゥ通り86番</strong> – 中心部
-- タクシーやGrabのドライバーには、ベトナム語の住所を見せてください：<strong>86 Hàn Mặc Tử, Phường Buôn Ma Thuột, Đắk Lắk</strong>
+- タクシーやGrabのドライバーには、ベトナム語の住所を見せてください：<strong>86 Hàn Mặc Tử, Phường Tân An, Đắk Lắk</strong>
 - 🅿️ 車・バイクの駐車場あり
 - 🕙 毎日 <strong>10:00〜22:00</strong> 営業
 

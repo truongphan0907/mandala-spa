@@ -90,7 +90,7 @@ translationOf: "du-lich-buon-ma-thuot-thu-gian-o-dau"
 3. 고원의 밤은 쌀쌀합니다. 특히 헤드스파 후에는 <strong>얇은 겉옷</strong>을 챙기세요.
 4. 고원 공기는 건조하니 <strong>물을 자주</strong> 마셔 주세요.
 5. 커피는 아침에 즐기고, 푹 자고 싶다면 <strong>저녁에는 줄이세요</strong>.
-6. 기사님께는 베트남어 주소를 보여 주세요: <strong>86 Hàn Mặc Tử, Phường Buôn Ma Thuột, Đắk Lắk</strong>
+6. 기사님께는 베트남어 주소를 보여 주세요: <strong>86 Hàn Mặc Tử, Phường Tân An, Đắk Lắk</strong>
 
 베트남 스파가 처음이신가요? [처음 가는 베트남 스파: 알아 두면 좋은 것](/ko/blog/first-time-at-a-spa-in-vietnam/)도 읽어 보세요.
 
