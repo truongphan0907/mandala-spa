@@ -39,7 +39,7 @@ export const ja: UI = {
     lobbyAlt: 'Mandalaのロビー', teaAlt: 'ウェルカムの生姜茶',
     featuredEyebrow: 'おすすめ', combo: 'おすすめコース',
     comboText: '大切な方やカップルへの贈り物にも。ギフトカードもご用意しています。詳しくはお問い合わせください。',
-    journeyEyebrow: 'ご来店の流れ', spaceEyebrow: '空間', bookEyebrow: 'ご予約',
+    journeyEyebrow: 'ご来店の流れ', spaceEyebrow: '空間', spacePhotos: '写真', videoHint: 'タップで音声付き再生', bookEyebrow: 'ご予約',
     visit: 'Mandalaへのアクセス', open: '営業時間', mapTitle: 'Mandalaへの地図', blogNew: 'コラム新着',
     sigBtn1: '宮廷漢方シリーズを見る', sigBtn2: '料金表を見る',
     formOr: 'またはフォームから（確認のお電話をします）',

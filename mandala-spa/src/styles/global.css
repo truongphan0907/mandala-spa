@@ -39,7 +39,7 @@
 }
 
 @utility container-x { @apply mx-auto w-full max-w-[1200px] px-5 md:px-8; }
-@utility section { @apply py-14 md:py-24; }
+@utility section { @apply py-7 md:py-12; } /* đã giảm 1/2 (04/12/2026), trước: py-14 md:py-24 */
 @utility btn {
   @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-colors disabled:opacity-60;
 }
@@ -81,3 +81,7 @@
 :lang(zh) body { font-family: "Be Vietnam Pro", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 :lang(zh) :is(h1, h2, h3, .font-serif) { font-family: "Noto Serif Display", "Songti SC", SimSun, "Noto Serif SC", serif; }
 :is(:lang(ja), :lang(ko), :lang(zh)) em { font-style: normal; }
+
+/* Tab Không gian / Video (trang chủ, điện thoại) */
+.sp-tab { @apply text-muted transition; }
+.sp-tab[aria-selected="true"] { @apply bg-cocoa text-cream; }

@@ -31,8 +31,8 @@ const rating = info.googleRating;
 // Hàng "Không gian": video (home: true) xen kẽ ảnh không gian
 const vids = videos.filter((v) => v.home).map((v) => ({ kind: 'video' as const, ...v }));
 const pics = home.space.images.map((p) => ({ kind: 'image' as const, ...p }));
-const moments: any[] = [];
-for (let k = 0; k < Math.max(vids.length, pics.length); k++) { if (vids[k]) moments.push(vids[k]); if (pics[k]) moments.push(pics[k]); }
+// Ảnh không gian: 3 ảnh ngang (1 lớn + 2 nhỏ) – ảnh dọc không dùng ở trang chủ
+const spacePics = pics.slice(0, 3);
 
 // Ảnh hero: bản dọc cho điện thoại, bản ngang cho máy tính (cùng 1 ảnh, cắt khác nhau)
 const heroImg = img(home.heroImage)!;
@@ -228,24 +228,24 @@ const fallback = await crop(1200, 0.85, 'jpg');
   </section>
 
   <!-- 4. HÀNH TRÌNH 4 BƯỚC (gọn: thẻ nhỏ trượt ngang + cam kết dạng chip) -->
-  <section class="section bg-sand/60">
+  <section class="bg-sand/60 py-6 md:py-8">
     <div class="container-x">
       <p class="eyebrow">{t.home.journeyEyebrow}</p>
-      <h2 class="h2 mt-3 max-w-2xl">{home.journey.title}</h2>
+      <h2 class="h2 mt-2">{home.journey.title}</h2>
     </div>
-    <ol class="no-scrollbar mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-1 md:container-x md:mt-10 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible">
+    <ol class="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-1 md:container-x md:mt-7 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible">
       {home.journey.steps.map((s, i) => (
-        <li class="w-[64%] shrink-0 snap-start rounded-2xl border border-line bg-ivory p-4 md:w-auto md:p-6">
-          <p class="flex items-center gap-3">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/60 font-serif text-lg text-bronze">{i + 1}</span>
-            <span class="font-serif text-[21px] text-cocoa md:text-[24px]">{s.title}</span>
+        <li class="w-[64%] shrink-0 snap-start rounded-2xl border border-line bg-ivory p-4 md:w-auto md:px-5 md:py-4">
+          <p class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/60 font-serif text-base text-bronze">{i + 1}</span>
+            <span class="font-serif text-[20px] text-cocoa md:text-[22px]">{s.title}</span>
           </p>
-          <p class="mt-2 text-[15px] leading-snug text-muted">{s.text}</p>
+          <p class="mt-1.5 text-[15px] leading-snug text-muted">{s.text}</p>
         </li>
       ))}
     </ol>
     <div class="container-x">
-      <ul class="mt-5 flex flex-wrap gap-2 md:mt-8">
+      <ul class="mt-4 flex flex-wrap gap-2 md:mt-5">
         {home.journey.promises.map((p) => (
           <li class="rounded-full border border-line bg-ivory px-3 py-1.5 text-[14px] text-cocoa" title={p.text}><span class="text-bronze" aria-hidden="true">✓</span> {p.title}</li>
         ))}
@@ -253,39 +253,67 @@ const fallback = await crop(1200, 0.85, 'jpg');
     </div>
   </section>
 
-  <!-- 5. KHÔNG GIAN + VIDEO: một hàng trượt ngang (video và ảnh xen kẽ) -->
-  <section class="section">
-    <div class="container-x flex flex-wrap items-end justify-between gap-3">
-      <div class="max-w-2xl">
+  <!-- 5. KHÔNG GIAN | VIDEO: máy tính 2 cột (ảnh ngang trái, video dọc phải); điện thoại 2 tab -->
+  <section class="py-6 md:py-8">
+    <div class="container-x flex items-end justify-between gap-6">
+      <div>
         <p class="eyebrow">{t.home.spaceEyebrow}</p>
-        <h2 class="h2 mt-3">{home.space.title}</h2>
-        <p class="mt-3 hidden text-muted md:block">{home.space.text} {home.videosIntro}</p>
+        <h2 class="h2 mt-2">{home.space.title}</h2>
       </div>
-      <a href={info.facebook} target="_blank" rel="noopener" class="hidden text-[15px] font-medium text-cocoa underline-offset-4 hover:underline md:inline">{t.video.moreFb}</a>
+      <a href={info.facebook} target="_blank" rel="noopener" class="hidden shrink-0 pb-1.5 text-[15px] font-medium text-cocoa underline-offset-4 hover:underline md:inline">{t.video.moreFb}</a>
     </div>
-    <div class="no-scrollbar mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 md:container-x md:mt-10 md:gap-4" id="moments-track">
-      {moments.map((m) => (
-        <div class="w-[44%] shrink-0 snap-start sm:w-[30%] md:w-[23%] lg:w-[calc((100%-64px)/5)]">
-          {m.kind === 'video'
-            ? <VideoCard id={m.id} title={m.title} />
-            : (
-              <figure class="relative aspect-[9/16] overflow-hidden rounded-2xl">
-                <Picture src={img(m.src)!} alt={m.alt} widths={[300, 500]} sizes="(min-width: 1024px) 230px, 44vw" formats={['avif', 'webp']} class="h-full w-full object-cover" />
-                <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/85 to-transparent px-3 pt-10 pb-3 text-[14px] text-cream">{m.caption}</figcaption>
-              </figure>
-            )}
+
+    <!-- Tab chỉ hiện trên điện thoại -->
+    <div class="container-x mt-5 md:hidden" role="tablist">
+      <div class="inline-flex rounded-full border border-line bg-ivory p-1 text-[14px]">
+        <button type="button" role="tab" aria-selected="true" data-sp-tab="pics" class="sp-tab rounded-full px-4 py-1.5">{t.home.spaceEyebrow}</button>
+        <button type="button" role="tab" aria-selected="false" data-sp-tab="vids" class="sp-tab rounded-full px-4 py-1.5">{t.video.eyebrow} ({vids.length})</button>
+      </div>
+    </div>
+
+    <div class="mt-4 md:container-x md:mt-6 md:grid md:grid-cols-[1.35fr_1fr] md:gap-6">
+      <!-- Ảnh không gian (ngang) -->
+      <div data-sp-panel="pics">
+        <p class="mb-3 hidden h-9 items-center text-[13px] tracking-[0.16em] text-bronze uppercase md:flex">{t.home.spacePhotos}</p>
+        <div class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 md:grid md:h-[300px] md:grid-cols-3 md:grid-rows-2 md:overflow-visible md:px-0 lg:h-[330px]">
+          {spacePics.map((m, i) => (
+            <figure class:list={['relative aspect-[4/3] w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl md:aspect-auto md:w-auto', i === 0 && 'md:col-span-2 md:row-span-2']}>
+              <Picture src={img(m.src)!} alt={m.alt} widths={i === 0 ? [640, 960, 1280] : [400, 600, 800]} sizes={i === 0 ? '(min-width: 1024px) 460px, (min-width: 768px) 40vw, 78vw' : '(min-width: 1024px) 230px, (min-width: 768px) 20vw, 78vw'} formats={['avif', 'webp']} class="h-full w-full object-cover" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/80 to-transparent px-3 pt-8 pb-2.5 text-[14px] text-cream">{m.caption}</figcaption>
+            </figure>
+          ))}
         </div>
-      ))}
-    </div>
-    <div class="container-x mt-5 hidden justify-end gap-2 lg:flex">
-      <button type="button" class="btn-ghost !min-h-11 !w-11 !px-0" data-moments="-1" aria-label={t.video.prev}>←</button>
-      <button type="button" class="btn-ghost !min-h-11 !w-11 !px-0" data-moments="1" aria-label={t.video.next}>→</button>
+      </div>
+      <!-- Video (dọc 9:16, tên đặt dưới thẻ) -->
+      <div data-sp-panel="vids" class="hidden min-w-0 md:block">
+        <div class="mb-3 hidden items-center justify-between md:flex">
+          <p class="text-[13px] tracking-[0.16em] text-bronze uppercase">{t.video.eyebrow} <span class="normal-case tracking-normal text-muted">· {t.home.videoHint}</span></p>
+          <span class="flex shrink-0 gap-1.5">
+            <button type="button" class="btn-ghost !min-h-9 !w-9 !px-0 text-sm" data-moments="-1" aria-label={t.video.prev}>←</button>
+            <button type="button" class="btn-ghost !min-h-9 !w-9 !px-0 text-sm" data-moments="1" aria-label={t.video.next}>→</button>
+          </span>
+        </div>
+        <div class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 md:px-0" id="moments-track">
+          {vids.map((m) => (
+            <div class="w-[36%] shrink-0 snap-start sm:w-[24%] md:w-[46%] lg:w-[calc((100%-24px)/2.55)]">
+              <VideoCard id={m.id} title={m.title} bare class="!aspect-auto h-[240px] md:h-[270px] lg:h-[300px]" />
+              <p class="mt-1.5 truncate text-[14px] text-cocoa">{m.title}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
     <script>
       const mt = document.getElementById('moments-track');
       document.querySelectorAll<HTMLButtonElement>('[data-moments]').forEach((b) =>
         b.addEventListener('click', () => mt?.scrollBy({ left: Number(b.dataset.moments) * mt.clientWidth * 0.8, behavior: 'smooth' })),
       );
+      // Tab Không gian / Video trên điện thoại
+      const tabs = document.querySelectorAll<HTMLButtonElement>('[data-sp-tab]');
+      tabs.forEach((b) => b.addEventListener('click', () => {
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+        document.querySelectorAll<HTMLElement>('[data-sp-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.spPanel !== b.dataset.spTab));
+      }));
     </script>
   </section>
 

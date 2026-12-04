@@ -18,7 +18,7 @@ const posts = (await getCollection('blogIntl', ({ id, data }) => !data.draft && 
 ---
 <Base title={t.blog.seoTitle} description={t.blog.seoDesc}>
   <PageHero eyebrow={t.blog.eyebrow} title={t.blog.title} text={t.blog.text} />
-  <section class="py-8 md:py-24">
+  <section class="py-6 md:py-12">
     <div class="container-x grid gap-3 md:grid-cols-2 md:gap-8 lg:grid-cols-3" data-posts>
       {posts.map((p, i) => (
         <a href={blogUrl(lang, p.id.split('/')[1])} data-cat={p.data.category} class:list={['group flex overflow-hidden rounded-2xl border border-line bg-ivory transition hover:shadow-xl hover:shadow-espresso/5 md:flex-col', i === 0 ? 'flex-col' : 'flex-row']}>

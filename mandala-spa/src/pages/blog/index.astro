@@ -18,7 +18,7 @@ const cats = [...new Set(posts.map((p) => p.data.category))];
       {cats.map((c) => <button type="button" data-f={c} aria-pressed="false" class="shrink-0 rounded-full border border-cocoa/30 bg-ivory px-3.5 py-1.5 text-[14px] font-medium whitespace-nowrap text-cocoa aria-pressed:bg-cocoa aria-pressed:text-cream">{c}</button>)}
     </div>
   </nav>
-  <section class="py-6 md:py-16">
+  <section class="py-6 md:py-8">
     <div class="container-x grid gap-3 md:grid-cols-2 md:gap-8 lg:grid-cols-3" data-posts>
       {posts.map((p, i) => (
         <a href={`/blog/${p.id}/`} data-cat={p.data.category} class:list={['group flex overflow-hidden rounded-2xl border border-line bg-ivory transition hover:shadow-xl hover:shadow-espresso/5 md:flex-col', i === 0 ? 'flex-col' : 'flex-row']}>

@@ -102,7 +102,7 @@ const schema: object[] = [
   </PageHero>
 
   <!-- 2. Bảng giá (dòng gọn) + gợi ý chọn theo nhu cầu (gập) -->
-  <section class="py-14 md:py-16" id="bang-gia">
+  <section class="py-7 md:py-8" id="bang-gia">
     <div class="container-x">
       <h2 class="h2">{p.pricesTitle}</h2>
       <p class="mt-2 hidden text-[15px] text-muted md:block">{p.pricesIntro}</p>
@@ -210,13 +210,13 @@ const schema: object[] = [
   </section>
 
   <!-- 3. Video thật -->
-  <section class="py-14 md:py-16 bg-sand/60">
+  <section class="py-7 md:py-8 bg-sand/60">
     <div class="container-x"><p class="eyebrow">Video thật tại Mandala</p><h2 class="h2 mt-2 mb-6 md:mb-8">{p.videosTitle}</h2></div>
     <div class="md:container-x"><VideoCarousel ids={p.videos} narrow /></div>
   </section>
 
   <!-- 4. Vì sao chọn Mandala + đánh giá Google + ảnh không gian (gộp 1 khối) -->
-  <section class="py-14 md:py-16">
+  <section class="py-7 md:py-8">
     <div class="container-x">
       <h2 class="h2 max-w-3xl">{p.whyTitle}</h2>
       <ul class="mt-6 grid grid-cols-2 gap-3 md:mt-8 lg:grid-cols-3 md:gap-4">
@@ -259,7 +259,7 @@ const schema: object[] = [
   </section>
 
   <!-- 5. Hỏi đáp: 4 câu đầu hiện sẵn; câu còn lại + phần giải thích chi tiết + vị trí nằm trong "Xem thêm" (gập) -->
-  <section class="py-14 md:py-16">
+  <section class="py-7 md:py-8">
     <div class="container-x max-w-3xl">
       <h2 class="h2">{p.faqTitle}</h2>
       <div class="mt-6 md:mt-8"><Faq items={p.faq.slice(0, 4)} /></div>

@@ -39,7 +39,7 @@ export const ko: UI = {
     lobbyAlt: 'Mandala 로비', teaAlt: '웰컴 생강차',
     featuredEyebrow: '추천', combo: '스페셜 코스',
     comboText: '소중한 분이나 커플을 위한 의미 있는 선물로도 좋습니다. 기프트 카드도 준비되어 있으니 문의해 주세요.',
-    journeyEyebrow: '방문 안내', spaceEyebrow: '공간', bookEyebrow: '예약',
+    journeyEyebrow: '방문 안내', spaceEyebrow: '공간', spacePhotos: '사진', videoHint: '탭하면 소리와 함께 재생', bookEyebrow: '예약',
     visit: 'Mandala 오시는 길', open: '영업시간', mapTitle: 'Mandala 지도', blogNew: '매거진 새 글',
     sigBtn1: '궁중 한방 라인 보기', sigBtn2: '가격표 보기',
     formOr: '또는 정보를 남겨 주세요 – 확인 전화를 드립니다',
