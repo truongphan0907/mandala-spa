@@ -1,0 +1,348 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+// Trang chủ – dùng chung cho mọi ngôn ngữ (chữ lấy theo ngôn ngữ của đường dẫn)
+import Base from '../layouts/Base.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import BookingForm from '../components/BookingForm.astro';
+import VideoCard from '../components/VideoCard.astro';
+import ExpertBanner from '../components/ExpertBanner.astro';
+import { img } from '../lib/site';
+import { getLang, getInfo, getHome, getServices, getVideos, ui, url, serviceUrl, bookUrl, price, blogUrl } from '../i18n';
+
+const lang = getLang(Astro.url);
+const vi = lang === 'vi';
+const t = ui(lang);
+const info = getInfo(lang);
+const home = getHome(lang);
+const services = getServices(lang);
+const videos = getVideos(lang);
+const vnd = (n: number) => price(lang, n, t.priceOnRequest);
+
+// Bài blog mới: bản tiếng Việt lấy từ src/content/blog, bản nước ngoài từ src/content/blog-intl/<mã>/
+const posts = (vi
+  ? (await getCollection('blog', ({ data }) => !data.draft)).map((p) => ({ href: `/blog/${p.id}/`, title: p.data.title, date: p.data.date }))
+  : (await getCollection('blogIntl', ({ id, data }) => !data.draft && id.startsWith(lang + '/'))).map((p) => ({ href: blogUrl(lang, p.id.split('/')[1]), title: p.data.title, date: p.data.date })))
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 3);
+const heroVideo = videos.find((v) => v.id === home.heroVideo);
+const kolVideo = videos.find((v) => v.id === home.kolVideo);
+const rating = info.googleRating;
+// Hàng "Không gian": video (home: true) xen kẽ ảnh không gian
+const vids = videos.filter((v) => v.home).map((v) => ({ kind: 'video' as const, ...v }));
+const pics = home.space.images.map((p) => ({ kind: 'image' as const, ...p }));
+// Ảnh không gian: 3 ảnh ngang (1 lớn + 2 nhỏ) – ảnh dọc không dùng ở trang chủ
+const spacePics = pics.slice(0, 3);
+
+// Ảnh hero: bản dọc cho điện thoại, bản ngang cho máy tính (cùng 1 ảnh, cắt khác nhau)
+const heroImg = img(home.heroImage)!;
+const crop = (w: number, ratio: number, format: 'avif' | 'webp' | 'jpg', position = 'center') =>
+  getImage({ src: heroImg, width: w, height: Math.round(w * ratio), fit: 'cover', position, format });
+const set = async (ws: number[], ratio: number, format: 'avif' | 'webp' | 'jpg', position?: string) =>
+  (await Promise.all(ws.map(async (w) => `${(await crop(w, ratio, format, position)).src} ${w}w`))).join(', ');
+const mob = { avif: await set([480, 800, 1080], 1.7, 'avif'), webp: await set([480, 800, 1080], 1.7, 'webp') };
+const desk = { avif: await set([800, 1200, 1600], 0.85, 'avif'), webp: await set([800, 1200, 1600], 0.85, 'webp') };
+const fallback = await crop(1200, 0.85, 'jpg');
+---
+<Base>
+  <!-- Báo trình duyệt tải ảnh hero ngay từ đầu (ảnh lớn nhất màn hình đầu tiên) -->
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/avif" imagesrcset={mob.avif} imagesizes="100vw" media="(max-width: 1023px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset={desk.avif} imagesizes="50vw" media="(min-width: 1024px)" fetchpriority="high" />
+  </Fragment>
+  <!-- 1. HERO -->
+  <section class="relative isolate overflow-hidden bg-cream">
+    <div class="lg:grid lg:min-h-[max(600px,calc(100svh-72px-84px))] lg:grid-cols-2">
+      <!-- Ảnh -->
+      <div class="absolute inset-0 -z-10 lg:relative lg:inset-auto lg:z-0 lg:order-2">
+        <div id="hero-slides" class="relative h-full w-full overflow-hidden lg:absolute lg:inset-0 lg:rounded-tl-[min(22vw,320px)]" data-seconds={home.heroSlideSeconds}>
+          <div class="hero-slide absolute inset-0 opacity-100 transition-opacity duration-[1200ms]">
+          <picture>
+          <source media="(max-width: 1023px)" type="image/avif" srcset={mob.avif} sizes="100vw" />
+          <source media="(max-width: 1023px)" type="image/webp" srcset={mob.webp} sizes="100vw" />
+          <source type="image/avif" srcset={desk.avif} sizes="50vw" />
+          <source type="image/webp" srcset={desk.webp} sizes="50vw" />
+          <img src={fallback.src} alt={home.heroImageAlt} width="1200" height="1020" loading="eager" fetchpriority="high" decoding="async"
+               class="h-full w-full object-cover" />
+        </picture>
+          </div>
+          <!-- Các ảnh slide sau chỉ được tải SAU KHI trang tải xong, để ảnh đầu tiên hiện nhanh nhất (điểm tốc độ LCP) -->
+          <template id="hero-more">
+            {home.heroSlides.map((sl) => (
+              <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-[1200ms]">
+                <Picture src={img(sl.src)!} alt={sl.alt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 1024px) 50vw, 100vw"
+                         formats={['avif', 'webp']} loading="eager" decoding="async" class="h-full w-full object-cover" />
+              </div>
+            ))}
+          </template>
+          <div class="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 gap-2 lg:flex" aria-hidden="true">
+            {[0, ...home.heroSlides].map((_, i) => <span class:list={['hero-dot h-1.5 rounded-full bg-cream/90 transition-all', i === 0 ? 'w-6' : 'w-1.5 opacity-60']}></span>)}
+          </div>
+        </div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso from-10% via-espresso/70 via-45% to-espresso/0 to-70% lg:hidden"></div>
+        {heroVideo && (
+          <div class="absolute bottom-10 -left-20 z-10 hidden w-40 rounded-[1.2rem] border-[5px] border-cream shadow-2xl shadow-espresso/30 lg:block xl:w-44">
+            <VideoCard id={heroVideo.id} title={`${heroVideo.title} · 20s`} compact class="!rounded-xl" />
+          </div>
+        )}
+      </div>
+
+      <!-- Chữ -->
+      <div class="container-x flex min-h-[calc(100svh-56px-60px)] flex-col justify-end pt-32 pb-6 lg:mr-0 lg:min-h-0 lg:max-w-[680px] lg:justify-center lg:py-12 lg:pr-20 xl:pr-28">
+        <p class="text-[12px] font-medium tracking-[0.2em] text-goldlight uppercase md:text-[13px] lg:text-bronze">{info.eyebrow}</p>
+        <h1 class="mt-3 text-[36px] leading-[1.2] text-cream sm:text-5xl lg:mt-5 lg:text-[clamp(46px,4.2vw,68px)] lg:text-cocoa">
+          <span class="whitespace-nowrap">{t.home.heroLines[0]}</span><br />
+          <span class="whitespace-nowrap">{t.home.heroLines[1]}</span><br />
+          <em class="whitespace-nowrap text-goldlight lg:text-bronze">{t.home.heroLines[2]}</em>
+        </h1>
+        <p class="mt-6 hidden max-w-lg text-[18px] leading-relaxed text-muted lg:block">{home.heroDescription}</p>
+        <ul class="mt-4 flex flex-wrap gap-2 lg:mt-6">
+          {home.heroChips.map((c) => (
+            <li class="rounded-full bg-cream/15 px-3 py-1.5 text-[13px] text-cream backdrop-blur lg:bg-sand lg:px-3.5 lg:text-sm lg:text-cocoa">{c}</li>
+          ))}
+        </ul>
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:flex lg:mt-8">
+          <a href={bookUrl(lang)} class="btn bg-goldlight text-espresso hover:bg-cream lg:bg-cocoa lg:text-cream lg:hover:bg-espresso">{t.bookNow}</a>
+          <a href={url(lang, 'prices')} class="btn-light lg:border-cocoa/35 lg:text-cocoa lg:hover:bg-cocoa lg:hover:text-cream">{t.viewPrices}</a>
+        </div>
+        {rating && (
+          <a href={info.mapLink} target="_blank" rel="noopener" class="mt-4 flex items-center gap-2 text-sm text-sand lg:mt-6 lg:text-[15px] lg:text-muted">
+            <span class="tracking-[2px] text-goldlight lg:text-gold" aria-hidden="true">★★★★★</span>
+            <span>{rating}/5 · {info.googleReviewCount} {t.rating.reviews}</span>
+          </a>
+        )}
+      </div>
+    </div>
+
+    <!-- Dải thông tin nhanh (desktop) -->
+    <div class="hidden border-t border-line bg-ivory lg:block">
+      <div class="container-x grid h-[84px] grid-cols-4 divide-x divide-line text-[15px]">
+        <a href={info.mapLink} target="_blank" rel="noopener" class="flex flex-col justify-center pr-4 hover:text-bronze"><span class="text-xs text-muted">{t.home.address}</span>{info.addressShort}</a>
+        <p class="flex flex-col justify-center px-6"><span class="text-xs text-muted">{t.home.openDaily}</span>{info.hoursShort}</p>
+        <a href={`tel:${info.phoneRaw}`} class="flex flex-col justify-center px-6 hover:text-bronze"><span class="text-xs text-muted">{t.hotlineZalo}</span><span class="font-medium">{info.phone}</span></a>
+        <a href={info.mapLink} target="_blank" rel="noopener" class="flex flex-col justify-center px-6 hover:text-bronze">
+          <span class="text-xs text-muted">{t.rating.google}</span>{rating ? `★ ${rating} · ${info.googleReviewCount} ${t.rating.reviewsShort}` : t.rating.seeFeedback}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ExpertBanner />
+
+  <script>
+    // Ảnh hero tự chuyển (thời gian: heroSlideSeconds trong src/data/home.json)
+    const box = document.getElementById('hero-slides');
+    const more = document.getElementById('hero-more') as HTMLTemplateElement | null;
+    const dots = Array.from(box?.querySelectorAll<HTMLElement>('.hero-dot') ?? []);
+    // Chỉ dừng khi khách bật "tiết kiệm dữ liệu"; hiệu ứng mờ dần nhẹ nên vẫn chạy với chế độ giảm chuyển động
+    // @ts-ignore
+    const saveData = navigator.connection?.saveData === true;
+    if (box && more && more.content.childElementCount > 0 && !saveData) {
+      let i = 0;
+      let slides: HTMLElement[] = [];
+      const ms = Math.max(2, Number(box.dataset.seconds) || 4) * 1000;
+      const go = () => {
+        if (document.hidden) return;
+        slides[i].classList.replace('opacity-100', 'opacity-0');
+        dots[i]?.classList.replace('w-6', 'w-1.5'); dots[i]?.classList.add('opacity-60');
+        i = (i + 1) % slides.length;
+        slides[i].classList.replace('opacity-0', 'opacity-100');
+        dots[i]?.classList.replace('w-1.5', 'w-6'); dots[i]?.classList.remove('opacity-60');
+      };
+      // Bắt đầu chuyển sau khi trang tải xong, để ảnh đầu tiên hiện nhanh nhất
+      const start = () => {
+        // Chèn các ảnh slide còn lại (lúc này trình duyệt mới tải chúng), rồi bắt đầu chuyển ảnh
+        box.insertBefore(more.content.cloneNode(true), more);
+        slides = Array.from(box.querySelectorAll<HTMLElement>('.hero-slide'));
+        setTimeout(() => setInterval(go, ms), 1500);
+      };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    }
+  </script>
+
+  <!-- 2. BỐN NHÓM DỊCH VỤ (trượt ngang trên điện thoại) -->
+  <section class="section bg-sand/60">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <p class="eyebrow">{t.home.servicesEyebrow}</p>
+        <h2 class="h2 mt-3">{home.pillarsTitle}</h2>
+        <p class="mt-4 hidden text-muted md:block">{home.pillarsIntro}</p>
+      </div>
+    </div>
+    <div class="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 md:container-x md:mt-12 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-4">
+      {services.groups.map((g) => (
+        <div class="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto"><ServiceCard group={g} /></div>
+      ))}
+    </div>
+    <div class="container-x mt-6"><a href={url(lang, 'prices')} class="font-medium text-cocoa underline underline-offset-4">{t.fullPrices}</a></div>
+  </section>
+
+  <!-- 3. KHÁCH HÀNG NÓI GÌ (Google + video KOL) -->
+  <section class="section bg-espresso text-cream">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div>
+        <p class="text-[13px] font-medium tracking-[0.18em] text-goldlight uppercase">{t.home.reviewsEyebrow}</p>
+        <h2 class="h2 mt-3 text-cream">{home.reviewsTitle}</h2>
+        {rating && (
+          <div class="mt-6 flex items-end gap-4">
+            <span class="font-serif text-6xl leading-none text-goldlight md:text-7xl">{rating}</span>
+            <span class="pb-1"><span class="block tracking-[3px] text-goldlight" aria-label={`${rating} ${t.rating.of5}`}>★★★★★</span><span class="text-sand/80">{info.googleReviewCount} {t.rating.reviews}</span></span>
+          </div>
+        )}
+        <p class="mt-5 hidden max-w-lg text-sand/80 md:block">{home.reviewsIntro}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 md:mt-8">
+          <a href={info.mapLink} target="_blank" rel="noopener" class="btn bg-goldlight text-espresso hover:bg-cream">{t.rating.read}</a>
+          <a href={info.facebook} target="_blank" rel="noopener" class="text-[15px] font-medium text-sand underline underline-offset-4 hover:text-cream">{t.rating.follow}</a>
+        </div>
+      </div>
+      {home.reviews.length > 0 ? (
+        <div class="grid gap-4">
+          {home.reviews.map((r: { name: string; text: string }) => (
+            <figure class="rounded-2xl bg-cream/5 p-6 ring-1 ring-cream/10">
+              <p class="tracking-[2px] text-goldlight" aria-label={t.rating.stars5}>★★★★★</p>
+              <blockquote class="mt-3 font-serif text-xl leading-snug">“{r.text}”</blockquote>
+              <figcaption class="mt-4 text-sm text-sand/70">— {r.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : kolVideo && home.reviewsImage ? (
+        /* Video review của khách (KOL) + ảnh nhóm khách thật */
+        <div class="grid grid-cols-2 items-start gap-3 md:gap-5">
+          <VideoCard id={kolVideo.id} title={kolVideo.title} label={kolVideo.label} teaser />
+          <Picture src={img(home.reviewsImage)!} alt={t.home.reviewsAlt} widths={[300, 600]} sizes="(min-width: 1024px) 330px, 50vw"
+                   formats={['avif', 'webp']} class="mt-10 aspect-[3/4] w-full rounded-2xl object-cover md:mt-16" />
+        </div>
+      ) : home.reviewsImage ? (
+        <Picture src={img(home.reviewsImage)!} alt={t.home.reviewsAlt} widths={[480, 800]} sizes="(min-width: 1024px) 560px, 100vw"
+                 formats={['avif', 'webp']} class="aspect-[4/3] w-full rounded-[2rem] object-cover" />
+      ) : (
+        <div class="grid grid-cols-2 gap-3 md:gap-4">
+          {['sanh-cho.jpg', 'tra-gung-don-khach.jpg'].map((s, i) => (
+            <Picture src={img(s)!} alt={i ? t.home.teaAlt : t.home.lobbyAlt} widths={[300, 600]} sizes="(min-width: 1024px) 300px, 50vw"
+                     formats={['avif', 'webp']} class:list={['w-full rounded-2xl object-cover', i ? 'mt-10 aspect-[3/4]' : 'aspect-[3/4]']} />
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 4. HÀNH TRÌNH 4 BƯỚC (gọn: thẻ nhỏ trượt ngang + cam kết dạng chip) -->
+  <section class="bg-sand/60 py-6 md:py-8">
+    <div class="container-x">
+      <p class="eyebrow">{t.home.journeyEyebrow}</p>
+      <h2 class="h2 mt-2">{home.journey.title}</h2>
+    </div>
+    <ol class="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-1 md:container-x md:mt-7 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible">
+      {home.journey.steps.map((s, i) => (
+        <li class="w-[64%] shrink-0 snap-start rounded-2xl border border-line bg-ivory p-4 md:w-auto md:px-5 md:py-4">
+          <p class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold/60 font-serif text-base text-bronze">{i + 1}</span>
+            <span class="font-serif text-[20px] text-cocoa md:text-[22px]">{s.title}</span>
+          </p>
+          <p class="mt-1.5 text-[15px] leading-snug text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="container-x">
+      <ul class="mt-4 flex flex-wrap gap-2 md:mt-5">
+        {home.journey.promises.map((p) => (
+          <li class="rounded-full border border-line bg-ivory px-3 py-1.5 text-[14px] text-cocoa" title={p.text}><span class="text-bronze" aria-hidden="true">✓</span> {p.title}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. KHÔNG GIAN | VIDEO: máy tính 2 cột (ảnh ngang trái, video dọc phải); điện thoại 2 tab -->
+  <section class="py-6 md:py-8">
+    <div class="container-x flex items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow">{t.home.spaceEyebrow}</p>
+        <h2 class="h2 mt-2">{home.space.title}</h2>
+      </div>
+      <a href={info.facebook} target="_blank" rel="noopener" class="hidden shrink-0 pb-1.5 text-[15px] font-medium text-cocoa underline-offset-4 hover:underline md:inline">{t.video.moreFb}</a>
+    </div>
+
+    <!-- Tab chỉ hiện trên điện thoại -->
+    <div class="container-x mt-5 md:hidden" role="tablist">
+      <div class="inline-flex rounded-full border border-line bg-ivory p-1 text-[14px]">
+        <button type="button" role="tab" aria-selected="true" data-sp-tab="pics" class="sp-tab rounded-full px-4 py-1.5">{t.home.spaceEyebrow}</button>
+        <button type="button" role="tab" aria-selected="false" data-sp-tab="vids" class="sp-tab rounded-full px-4 py-1.5">{t.video.eyebrow} ({vids.length})</button>
+      </div>
+    </div>
+
+    <div class="mt-4 md:container-x md:mt-6 md:grid md:grid-cols-[1.35fr_1fr] md:gap-6">
+      <!-- Ảnh không gian (ngang) -->
+      <div data-sp-panel="pics">
+        <p class="mb-3 hidden h-9 items-center text-[13px] tracking-[0.16em] text-bronze uppercase md:flex">{t.home.spacePhotos}</p>
+        <div class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 md:grid md:h-[300px] md:grid-cols-3 md:grid-rows-2 md:overflow-visible md:px-0 lg:h-[330px]">
+          {spacePics.map((m, i) => (
+            <figure class:list={['relative aspect-[4/3] w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl md:aspect-auto md:w-auto', i === 0 && 'md:col-span-2 md:row-span-2']}>
+              <Picture src={img(m.src)!} alt={m.alt} widths={i === 0 ? [640, 960, 1280] : [400, 600, 800]} sizes={i === 0 ? '(min-width: 1024px) 460px, (min-width: 768px) 40vw, 78vw' : '(min-width: 1024px) 230px, (min-width: 768px) 20vw, 78vw'} formats={['avif', 'webp']} class="h-full w-full object-cover" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-espresso/80 to-transparent px-3 pt-8 pb-2.5 text-[14px] text-cream">{m.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+      <!-- Video (dọc 9:16, tên đặt dưới thẻ) -->
+      <div data-sp-panel="vids" class="hidden min-w-0 md:block">
+        <div class="mb-3 hidden items-center justify-between md:flex">
+          <p class="text-[13px] tracking-[0.16em] text-bronze uppercase">{t.video.eyebrow} <span class="normal-case tracking-normal text-muted">· {t.home.videoHint}</span></p>
+          <span class="flex shrink-0 gap-1.5">
+            <button type="button" class="btn-ghost !min-h-9 !w-9 !px-0 text-sm" data-moments="-1" aria-label={t.video.prev}>←</button>
+            <button type="button" class="btn-ghost !min-h-9 !w-9 !px-0 text-sm" data-moments="1" aria-label={t.video.next}>→</button>
+          </span>
+        </div>
+        <div class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 md:px-0" id="moments-track">
+          {vids.map((m) => (
+            <div class="w-[36%] shrink-0 snap-start sm:w-[24%] md:w-[46%] lg:w-[calc((100%-24px)/2.55)]">
+              <VideoCard id={m.id} title={m.title} bare class="!aspect-auto h-[240px] md:h-[270px] lg:h-[300px]" />
+              <p class="mt-1.5 truncate text-[14px] text-cocoa">{m.title}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <script>
+      const mt = document.getElementById('moments-track');
+      document.querySelectorAll<HTMLButtonElement>('[data-moments]').forEach((b) =>
+        b.addEventListener('click', () => mt?.scrollBy({ left: Number(b.dataset.moments) * mt.clientWidth * 0.8, behavior: 'smooth' })),
+      );
+      // Tab Không gian / Video trên điện thoại
+      const tabs = document.querySelectorAll<HTMLButtonElement>('[data-sp-tab]');
+      tabs.forEach((b) => b.addEventListener('click', () => {
+        tabs.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+        document.querySelectorAll<HTMLElement>('[data-sp-panel]').forEach((p) => p.classList.toggle('hidden', p.dataset.spPanel !== b.dataset.spTab));
+      }));
+    </script>
+  </section>
+
+  <!-- 6. ĐẶT LỊCH: ưu tiên nút Gọi / Zalo, form gọn là phương án phụ -->
+  <section class="section bg-sand/60" id="dat-lich-nhanh">
+    <div class="container-x grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+      <div>
+        <p class="eyebrow">{t.home.bookEyebrow}</p>
+        <h2 class="h2 mt-3">{home.ctaTitle}</h2>
+        <p class="mt-3 text-muted">{home.ctaText}</p>
+        <div class="mt-6 grid grid-cols-2 gap-3">
+          <a href={`tel:${info.phoneRaw}`} class="btn-primary !px-3">{vi ? `${t.call} ${info.phone}` : t.callNow}</a>
+          {vi
+            ? <a href={info.zalo} target="_blank" rel="noopener" class="btn bg-[#0068ff] !px-3 text-white hover:bg-[#0052cc]">{t.chatZalo}</a>
+            : <a href={info.mapLink} target="_blank" rel="noopener" class="btn-ghost !px-3">{t.directions}</a>}
+        </div>
+        <div class="mt-6 rounded-2xl border border-line bg-ivory p-4 text-[15px]">
+          <a href={info.mapLink} target="_blank" rel="noopener" class="font-medium text-cocoa underline decoration-1 underline-offset-4">{info.address}</a>
+          {!vi && <p class="mt-1 text-sm text-muted" lang="vi">86 Hàn Mặc Tử, Phường Tân An, Đắk Lắk</p>}
+          <p class="mt-1 text-muted">{t.home.open} {info.hoursShort} · <a href={info.mapLink} target="_blank" rel="noopener" class="font-medium text-cocoa">{t.directionsMaps} →</a></p>
+        </div>
+        {posts.length > 0 && (
+          <p class="mt-6 hidden text-[15px] text-muted lg:block">{t.home.blogNew}: <a href={posts[0].href} class="font-medium text-cocoa underline-offset-4 hover:underline">{posts[0].title}</a></p>
+        )}
+      </div>
+      <div class="rounded-[1.6rem] border border-line bg-ivory p-5 md:p-8">
+        <p class="mb-4 text-[15px] font-medium text-cocoa">{t.home.formOr}</p>
+        <BookingForm />
+      </div>
+    </div>
+  </section>
+</Base>

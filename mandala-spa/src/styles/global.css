@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Font tự host (chỉ tải bộ ký tự Latin + tiếng Việt) */
+@import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+@import "@fontsource/be-vietnam-pro/latin-400.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-500.css";
+@import "@fontsource/be-vietnam-pro/latin-500.css";
+@import "@fontsource/noto-serif-display/vietnamese-500.css";
+@import "@fontsource/noto-serif-display/latin-500.css";
+@import "@fontsource/noto-serif-display/vietnamese-500-italic.css";
+@import "@fontsource/noto-serif-display/latin-500-italic.css";
+
+/* Bộ màu thương hiệu Mandala – đổi ở đây là đổi toàn web */
+@theme {
+  --color-cocoa: #5a4231;     /* Nâu Mandala – tiêu đề, nút chính */
+  --color-espresso: #3b2b20;  /* Footer, nền tối */
+  --color-gold: #b8914f;      /* Vàng đồng – chỉ để trang trí */
+  --color-bronze: #84632f;    /* Đồng đậm – giá, link, nhãn nhỏ */
+  --color-goldlight: #d9bc86; /* Vàng sữa – chữ trên nền tối */
+  --color-cream: #f7f2ea;     /* Nền trang */
+  --color-ivory: #fcfaf6;     /* Nền thẻ */
+  --color-sand: #ece2d3;      /* Nền section xen kẽ */
+  --color-line: #e3d7c6;      /* Viền */
+  --color-ink: #2b231d;       /* Chữ chính */
+  --color-muted: #6e6259;     /* Chữ phụ */
+  --color-sage: #5f6e4e;      /* Thành công */
+  --color-clay: #b4483c;      /* Lỗi */
+
+  --font-serif: "Noto Serif Display", ui-serif, Georgia, serif;
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-cream text-ink font-sans text-base antialiased md:text-[17px]; line-height: 1.7; }
+  h1, h2, h3 { @apply font-serif text-cocoa font-medium; line-height: 1.22; letter-spacing: -0.01em; }
+  ::selection { @apply bg-goldlight text-espresso; }
+  :focus-visible { outline: 2px solid var(--color-bronze); outline-offset: 2px; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-[1200px] px-5 md:px-8; }
+@utility section { @apply py-7 md:py-12; } /* đã giảm 1/2 (04/12/2026), trước: py-14 md:py-24 */
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium transition-colors disabled:opacity-60;
+}
+@utility btn-primary { @apply btn bg-cocoa text-cream hover:bg-espresso; }
+@utility btn-ghost { @apply btn border border-cocoa/35 text-cocoa hover:bg-cocoa hover:text-cream; }
+@utility btn-light { @apply btn border border-cream/50 text-cream hover:bg-cream hover:text-espresso; }
+@utility eyebrow { @apply text-[13px] font-medium uppercase tracking-[0.18em] text-bronze; }
+@utility h2 { @apply text-[28px] md:text-[42px]; }
+@utility field {
+  @apply w-full min-h-12 rounded-xl border border-line bg-ivory px-4 py-3 text-base outline-none transition focus:border-bronze focus:ring-2 focus:ring-bronze/20;
+}
+
+/* Form đặt lịch gọn */
+.bf-label { @apply mb-1 block text-[13px] font-medium text-cocoa; }
+.bf-field { @apply min-h-11 py-2; } /* giữ cỡ chữ 16px để iPhone không tự phóng to khi gõ */
+
+/* Nội dung bài blog */
+.prose-mandala { @apply text-ink; }
+.prose-mandala h2 { @apply mt-10 mb-3 text-[28px] md:text-[34px]; }
+.prose-mandala h3 { @apply mt-8 mb-2 text-2xl; }
+.prose-mandala p { @apply mb-4; }
+.prose-mandala ul { @apply mb-4 list-disc pl-6; }
+.prose-mandala ol { @apply mb-4 list-decimal pl-6; }
+.prose-mandala li { @apply mb-1.5; }
+.prose-mandala li > ul { @apply mt-1.5 mb-0; }
+.prose-mandala a { @apply font-medium text-bronze underline underline-offset-4; }
+.prose-mandala strong { @apply font-medium text-espresso; }
+.prose-mandala em { @apply text-muted; }
+
+/* Carousel video: ẩn thanh cuộn ngang */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Chữ Nhật – Hàn – Trung: dùng font có sẵn trong máy khách (font chính không có các bộ chữ này) */
+:lang(ja) body { font-family: "Be Vietnam Pro", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans JP", sans-serif; }
+:lang(ja) :is(h1, h2, h3, .font-serif) { font-family: "Noto Serif Display", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+:lang(ko) body { font-family: "Be Vietnam Pro", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; }
+:lang(ko) :is(h1, h2, h3, .font-serif) { font-family: "Noto Serif Display", AppleMyungjo, "Noto Serif KR", Batang, serif; }
+:lang(zh) body { font-family: "Be Vietnam Pro", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+:lang(zh) :is(h1, h2, h3, .font-serif) { font-family: "Noto Serif Display", "Songti SC", SimSun, "Noto Serif SC", serif; }
+:is(:lang(ja), :lang(ko), :lang(zh)) em { font-style: normal; }
+
+/* Tab Không gian / Video (trang chủ, điện thoại) */
+.sp-tab { @apply text-muted transition; }
+.sp-tab[aria-selected="true"] { @apply bg-cocoa text-cream; }
