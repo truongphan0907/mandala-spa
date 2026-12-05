@@ -76,6 +76,8 @@ Với chấn thương cấp trong 48 giờ đầu, **tránh chườm nóng, đá
 | Gym, tập tạ | Lưng, vai, ngực, đùi | Body Chuyên Sâu hoặc Massage Body Đá Nóng 90 phút |
 | Chơi nhẹ, chỉ muốn thả lỏng | Toàn thân | Massage Body 60 phút · 249.000đ |
 
+Chơi pickleball? Xem thêm [chấn thương pickleball: phòng ngừa và phục hồi](/blog/chan-thuong-pickleball-phong-ngua-phuc-hoi/).
+
 Đá nóng hợp với cảm giác **cứng cơ, lạnh người** sau buổi tập chiều tối, khi cơ đã qua giai đoạn đau cấp. Đọc thêm [massage đá nóng có tác dụng gì](/blog/massage-da-nong-co-tac-dung-gi/). Nếu vai gáy đau mạn tính do vừa chơi thể thao vừa ngồi văn phòng, xem [trị liệu cổ vai gáy chuyên sâu](/blog/tri-lieu-co-vai-gay-chuyen-sau/).
 
 ![Kỹ thuật viên Mandala thực hiện liệu trình Cung phẩm Ngự Y](../../assets/images/ky-thuat-vien-massage-cung-pham-ngu-y.jpg)
